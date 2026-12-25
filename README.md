@@ -1,4 +1,7 @@
-# 湖南吴赣药业 · 全厂数字工厂平台 (V5.0 航拍核准真实仿真版)
+# 湖南吴赣药业 · 全厂数字工厂平台 (V5.1 航拍核准沙盘版)
+
+- **在线访问地址（GitHub Pages）**：https://leonchannn.github.io/wugan-digital-factory/
+- **GitHub 仓库**：https://github.com/leonchannn/wugan-digital-factory
 
 基于湖南吴赣药业有限公司（长沙望城铜官基地）真实设备台账、特种设备台账、GDS 探头清单、北京蓝图 SIL1 联锁逻辑及无人机航拍实景构建的纯前端零依赖 WebGL2 数字孪生平台。
 
