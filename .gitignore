@@ -1,5 +1,6 @@
 # Keep repo lean for GitHub Pages (index.html loads css/, js/, data/, assets/ directly)
 吴赣药业数字工厂_*.html
 双击在浏览器中打开.bat
+一键推送到GitHub.bat
 .DS_Store
 Thumbs.db
