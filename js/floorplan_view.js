@@ -112,10 +112,9 @@
       ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12.5px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(title, 16, 22);
 
-      // Roads & Trapezoidal Fence (Exact angled 连心路 matching full-site aerial photos!)
+      // Roads & Rectangular Fence (连心路为南北向直路，航拍斜视仅为透视效果)
       if (!this.data.workshops[this.mode]) {
         for (const rd of ZN.roads) {
-          if (rd.name.includes('连 心 路') || rd.name.includes('东侧环道')) continue;
           const tl = this.toScreen(rd.x1, rd.z2, tf);
           const w = (rd.x2 - rd.x1) * s, h = (rd.z2 - rd.z1) * s;
           ctx.fillStyle = rd.type === 'municipal' ? 'rgba(51,65,85,0.52)' : 'rgba(30,41,59,0.68)';
@@ -125,24 +124,9 @@
             ctx.fillText(rd.name, tl.x + w/2, tl.y + h/2 + 3);
           }
         }
-        // Angled 连心路 polygon (wider South x=240..254, narrower North x=196..210!)
-        const pSE = this.toScreen(242, -6, tf), pSE2 = this.toScreen(256, -6, tf);
-        const pNE = this.toScreen(196, 329, tf), pNE2 = this.toScreen(210, 329, tf);
-        ctx.fillStyle = 'rgba(51,65,85,0.56)';
-        ctx.beginPath(); ctx.moveTo(pSE.x, pSE.y); ctx.lineTo(pSE2.x, pSE2.y); ctx.lineTo(pNE2.x, pNE2.y); ctx.lineTo(pNE.x, pNE.y); ctx.closePath(); ctx.fill();
-        ctx.save();
-        const midE = this.toScreen(226, 160, tf);
-        ctx.translate(midE.x, midE.y); ctx.rotate(Math.atan2(pSE.y - pNE.y, pSE.x - pNE.x));
-        ctx.fillStyle = '#fde047'; ctx.font = '700 9.5px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('连 心 路 (东侧斜向市政主干道)', 0, 3);
-        ctx.restore();
-
-        // Trapezoidal Campus Boundary Fence
-        const f = ZN.fence;
-        const fSW = this.toScreen(f.x1, f.z1, tf), fNW = this.toScreen(f.x1, f.z2, tf);
-        const fNE = this.toScreen(196, f.z2, tf), fSE = this.toScreen(240, f.z1, tf);
+        const f = ZN.fence, ftl = this.toScreen(f.x1, f.z2, tf);
         ctx.strokeStyle = '#ef4444aa'; ctx.lineWidth = 1.6; ctx.setLineDash([8, 4]);
-        ctx.beginPath(); ctx.moveTo(fSW.x, fSW.y); ctx.lineTo(fNW.x, fNW.y); ctx.lineTo(fNE.x, fNE.y); ctx.lineTo(fSE.x, fSE.y); ctx.closePath(); ctx.stroke();
+        ctx.strokeRect(ftl.x, ftl.y, (f.x2 - f.x1) * s, (f.z2 - f.z1) * s);
         ctx.setLineDash([]);
         for (const gt of ZN.gates) {
           const p = this.toScreen(gt.x, gt.z, tf);
@@ -186,9 +170,7 @@
           drawBox(ws.x0 + 38, ws.x0 + 54, ws.z0 + 14.0, ws.z0 + 27.2, fill, ws.color, '502', ws.color);
           drawBox(ws.x0 + 8, ws.x0 + 54, ws.z0 + 27.0, ws.z0 + 40.5, fill, ws.color, '15-五车间 (501/502/503 C形)', ws.color);
         } else {
-          const x0 = wsId === 'ws1' ? ws.x0 - 4 : ws.x0;
-          const x1 = wsId === 'ws1' ? ws.x0 + ws.length - 6 : ws.x0 + ws.length;
-          drawBox(x0, x1, ws.z0, ws.z0 + ws.width, fill, ws.color, ws.name, ws.color);
+          drawBox(ws.x0, ws.x0 + ws.length, ws.z0, ws.z0 + ws.width, fill, ws.color, ws.name, ws.color);
         }
       }
 

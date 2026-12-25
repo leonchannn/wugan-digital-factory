@@ -1,5 +1,5 @@
 // 湖南吴赣药业有限公司 · 全厂航拍核准双风格 3D 数字工厂引擎 V5.0
-// 严格对照全厂正南朝北无人机航拍原图修正全厂几何（梯形斜边连心路、整体式一~四车间、朝西开口C形五车间、
+// 严格对照全厂正南朝北无人机航拍原图修正全厂几何（正矩形厂区与笔直连心路、整体式一~四车间、朝西开口C形五车间、
 // 双跨采光带坡顶仓库一/单跨坡顶仓库二三、公用工程白顶棚+冷却塔动态白雾蒸汽、红土预留地与基础桩、
 // 深灰外框翠绿幕墙斜翼绿化门头41-检测楼、实色26-罐区+Ω管桥+8鹤管+槽罐车），提供两种风格一键切换且均支持建筑炸开：
 // 1. 真实仿真风格 (sim3d)：晴空穹顶 + 8类WebGL2程序化PBR表面纹理 + 午后真实光影与大气透视。
@@ -139,7 +139,7 @@
 
   // Clickable Explodable Buildings Catalog (photo-verified positions!)
   const EXPLODABLE_BUILDINGS = [
-    { id: 'ws1',   area: 'ws1',       name: '11-一车间(101/102·硝酸胍)',  x: 184, z: 200, h: 20.5, floors: 4, camDist: 86,  preset: 'ws1' },
+    { id: 'ws1',   area: 'ws1',       name: '11-一车间(101/102·硝酸胍)',  x: 189, z: 200, h: 20.5, floors: 4, camDist: 86,  preset: 'ws1' },
     { id: 'ws2',   area: 'ws2',       name: '12-二车间(201/202·磺胺)',    x: 188, z: 139, h: 22.0, floors: 4, camDist: 90,  preset: 'ws2' },
     { id: 'ws3',   area: 'ws3',       name: '13-三车间(301/302·羟胺)',    x: 115, z: 200, h: 21.0, floors: 4, camDist: 88,  preset: 'ws3' },
     { id: 'ws4',   area: 'ws4',       name: '14-四车间(401/402·丙酸钙)',  x: 115, z: 85,  h: 20.8, floors: 4, camDist: 86,  preset: 'ws4' },
@@ -176,9 +176,9 @@
     V260102:  [0.83, 0.86, 0.89, 1],
   };
 
-  // Exact angled East Fence line matching the trapezoidal campus along 连心路!
+  // 东侧围栏与连心路为南北向笔直道路（航拍中的斜向仅为广角俯拍透视效应），东侧厂界 x=228
   function eastFenceX(z) {
-    return 240.0 - (z - 10.0) * 0.145;
+    return 228.0;
   }
 
   class PlantEngine3D {
@@ -195,13 +195,13 @@
       this.cz = 161.0;
 
       // Default camera: Exact Full-Site South-to-North Aerial View (matching the 2 full-site drone photos!)
-      this.target = [2, 6, 8];
-      this.goalTarget = [2, 6, 8];
+      this.target = [6, 6, 4];
+      this.goalTarget = [6, 6, 4];
       this.yaw = 0.02;
       this.goalYaw = this.yaw;
       this.pitch = 0.56;
       this.goalPitch = this.pitch;
-      this.dist = 318;
+      this.dist = 338;
       this.goalDist = this.dist;
 
       // Dual Styles: 'sim3d' (真实仿真风格) | 'classic' (修正第一版科技风格)
@@ -303,7 +303,7 @@
       }
       if (wsId === 'ws1') {
         // Slight shift west so 101/102 sits snugly inside angled 连心路!
-        return [{ x1: ws.x0 - 4, x2: ws.x0 + ws.length - 6, z1: ws.z0, z2: ws.z0 + ws.width, tag: '101/102' }];
+        return [{ x1: ws.x0, x2: ws.x0 + ws.length, z1: ws.z0, z2: ws.z0 + ws.width, tag: '101/102' }];
       }
       // Continuous cohesive rectangular 4F buildings (exact match to full aerial photos!)
       return [{ x1: ws.x0, x2: ws.x0 + ws.length, z1: ws.z0, z2: ws.z0 + ws.width, tag: wsId }];
@@ -1056,7 +1056,7 @@
 
     setPreset(name) {
       const presets = {
-        plant:     { target: [2, 6, 8],      yaw:  0.02, pitch: 0.56, dist: 318 }, // Full-Site Aerial Photo View!
+        plant:     { target: [6, 6, 4],      yaw:  0.02, pitch: 0.56, dist: 338 }, // Full-Site Aerial Sand-Table View
         labGate:   { target: [54, 10, 114],  yaw:  0.46, pitch: 0.34, dist: 118 }, // 41-检测楼 + 南大门
         tankDetail:{ target: [-74, 6, -108], yaw:  0.02, pitch: 0.42, dist: 84  }, // 26-罐区近景
         northCore: { target: [-10, 6, -108], yaw:  0.02, pitch: 0.54, dist: 170 },
@@ -1294,34 +1294,41 @@
 
       const showA = a => this.isAreaShown(a);
       const pulse = 0.5 + 0.5 * Math.sin(timeSec * 6.5);
-      // Angle of 连心路 (East Boundary — NW-to-SE trapezoid!)
-      const eastRoadAng = Math.atan2(44.0, 310.0);
+      // 连心路与东侧围栏均为正南北向直路（航拍中的斜向是透视收敛效果）
+      const eastRoadAng = 0.0;
 
       // ============================================================
       // 1. CLEAN ARCHITECTURAL SAND-TABLE PLINTH (Exact Match to Reference Studio Image!)
       // ============================================================
       if (sim3d) {
-        // Crisp dark-slate architectural plinth thickness + bright manicured green lawn top
-        this.drawMesh(this.meshBox, M4.trs(2, -1.60, 0, 244, 1.48, 318), [0.16, 0.21, 0.29, 1.0], 0.08);
-        this.drawMesh(this.meshBox, M4.trs(2, -0.14, 0, 244, 0.18, 318), C.lawn, 0.04, 0, 2);
+        // Crisp dark-slate architectural plinth thickness + bright manicured green lawn top (extends east to hold straight 连心路)
+        this.drawMesh(this.meshBox, M4.trs(6, -1.60, 0, 256, 1.48, 318), [0.16, 0.21, 0.29, 1.0], 0.08);
+        this.drawMesh(this.meshBox, M4.trs(6, -0.14, 0, 256, 0.18, 318), C.lawn, 0.04, 0, 2);
 
-        // Internal Campus Asphalt Roads (cleanly trimmed inside the sand-table plinth!)
+        // Internal Campus Asphalt Roads (all straight north-south / east-west)
         for (const r of this.data.zones.roads) {
-          if (r.type === 'municipal' || r.name.includes('东侧环道')) continue;
+          if (r.type === 'municipal') continue;
           const sx = r.x2 - r.x1, sz = r.z2 - r.z1;
           const w = this.toWorld((r.x1 + r.x2)/2, 0.04, (r.z1 + r.z2)/2, 1, true);
           this.drawMesh(this.meshBox, M4.trs(w[0], 0.04, w[2], sx, 0.07, sz), C.asphalt, 0.06, 0, 1);
         }
-        // Angled East Internal Perimeter Road inside the trapezoidal east boundary
-        const eMidZ = 161;
-        const eInW = this.toWorld(eastFenceX(eMidZ) - 4.0, 0.04, eMidZ, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(eInW[0], 0.04, eInW[2], 7.0, 0.07, 304, eastRoadAng), C.asphalt, 0.06, 0, 1);
+
+        // Straight East Municipal Boulevard 连心路 (x=232..246, north-south aligned with east fence!)
+        const erW = this.toWorld(239.0, 0.03, 161, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.03, erW[2], 14.0, 0.07, 344), C.asphaltMuni, 0.06, 0, 1);
+        // Double yellow centerline + dashed lane lines on straight 连心路
+        this.drawMesh(this.meshBox, M4.trs(erW[0] - 0.22, 0.095, erW[2], 0.22, 0.02, 340), [0.90, 0.72, 0.16, 1], 0.05);
+        this.drawMesh(this.meshBox, M4.trs(erW[0] + 0.22, 0.095, erW[2], 0.22, 0.02, 340), [0.90, 0.72, 0.16, 1], 0.05);
+        for (let lz = -162; lz <= 162; lz += 14) {
+          this.drawMesh(this.meshBox, M4.trs(erW[0] - 3.4, 0.095, erW[2] + lz, 0.18, 0.02, 5.2), [0.92, 0.94, 0.96, 0.88], 0.05);
+          this.drawMesh(this.meshBox, M4.trs(erW[0] + 3.4, 0.095, erW[2] + lz, 0.18, 0.02, 5.2), [0.92, 0.94, 0.96, 0.88], 0.05);
+        }
 
         // Clean light-gray concrete ground pads under core production zones
         for (const [wsId, ws] of Object.entries(this.data.workshops)) {
           if (!showA(wsId)) continue;
-          const x0 = wsId === 'ws1' ? ws.x0 - 4 : ws.x0;
-          const xL = wsId === 'ws1' ? ws.length - 2 : ws.length;
+          const x0 = ws.x0;
+          const xL = ws.length;
           const pw = this.toWorld(x0 + xL/2, 0.11, ws.z0 + ws.width/2, 1, true);
           this.drawMesh(this.meshBox, M4.trs(pw[0], 0.11, pw[2], xL + 4, 0.07, ws.width + 4), C.concretePad, 0.05, 0, 5);
         }
@@ -1340,39 +1347,39 @@
           }
         }
 
-        // Crisp Clean White Architectural Perimeter Boundary Wall tracing the trapezoidal plinth!
+        // Crisp Clean White Architectural Rectangular Perimeter Boundary Wall (closed rectangle x=6..228, z=9..313)
         const wallC = [0.88, 0.90, 0.92, 1.0];
-        const wWest = this.toWorld(5.5, 0.08, 161, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(wWest[0], 0.08, wWest[2], 0.65, 1.45, 306), wallC, 0.08);
-        const wNorth = this.toWorld(102, 0.08, 313, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(wNorth[0], 0.08, wNorth[2], 194, 1.45, 0.65), wallC, 0.08);
-        const wSouth = this.toWorld(122, 0.08, 9, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(wSouth[0], 0.08, wSouth[2], 234, 1.45, 0.65), wallC, 0.08);
-        const wEast = this.toWorld(eastFenceX(161), 0.08, 161, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(wEast[0], 0.08, wEast[2], 0.65, 1.45, 308, eastRoadAng), wallC, 0.08);
+        const wWest = this.toWorld(6.0, 0.08, 161.0, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wWest[0], 0.08, wWest[2], 0.65, 1.45, 304.65), wallC, 0.08);
+        const wEast = this.toWorld(228.0, 0.08, 161.0, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wEast[0], 0.08, wEast[2], 0.65, 1.45, 304.65), wallC, 0.08);
+        const wNorth = this.toWorld(117.0, 0.08, 313.0, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wNorth[0], 0.08, wNorth[2], 222.65, 1.45, 0.65), wallC, 0.08);
+        const wSouth = this.toWorld(117.0, 0.08, 9.0, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wSouth[0], 0.08, wSouth[2], 222.65, 1.45, 0.65), wallC, 0.08);
 
         // Subtle landscaped accent trees near 41-检测楼 entrance
         this.drawTree(174, 15, 0.85, 'cypress');
         this.drawTree(208, 15, 0.92, 'broad');
         this.drawTree(218, 22, 0.95, 'broad');
       } else {
-        // Style 2 (Corrected V1.0 Classic Dark Tech SCADA Base — same trapezoidal angled 连心路!)
+        // Style 2 (Classic dark tech SCADA base with straight north-south 连心路)
         this.drawMesh(this.meshBox, M4.trs(0, -0.35, 0, 270, 0.32, 355), [0.075, 0.11, 0.17, 1], 0.12);
         const gridCol = [0.13, 0.24, 0.39, 0.55];
         for (let gx = -120; gx <= 120; gx += 20) this.drawMesh(this.meshBox, M4.trs(gx, -0.02, 0, 0.18, 0.03, 330), gridCol, 0, 0.15);
         for (let gz = -160; gz <= 160; gz += 20) this.drawMesh(this.meshBox, M4.trs(0, -0.02, gz, 240, 0.03, 0.18), gridCol, 0, 0.15);
 
         for (const r of this.data.zones.roads) {
-          if (r.name.includes('连 心 路') || r.name.includes('东侧环道')) continue;
+          if (r.name.includes('连 心 路')) continue;
           const sx = r.x2 - r.x1, sz = r.z2 - r.z1;
           const w = this.toWorld((r.x1 + r.x2)/2, 0.02, (r.z1 + r.z2)/2, 1, true);
           this.drawMesh(this.meshBox, M4.trs(w[0], 0.02, w[2], sx, 0.05, sz), r.type === 'municipal' ? [0.14, 0.20, 0.30, 0.92] : [0.10, 0.16, 0.25, 0.90], 0.08);
         }
-        // Angled glowing 连心路 & east fence in classic mode too!
-        const erW = this.toWorld(eastFenceX(161) + 9.0, 0.02, 161, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.02, erW[2], 14.0, 0.06, 344, eastRoadAng), [0.14, 0.20, 0.30, 0.92], 0.08);
-        const efW = this.toWorld(eastFenceX(161), 0.08, 161, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(efW[0], 0.08, efW[2], 0.38, 0.30, 306, eastRoadAng), [0.20, 0.56, 0.84, 0.65], 0.1, 0.35);
+        // Straight north-south 连心路 & rectangular east fence in classic mode
+        const erW = this.toWorld(239.0, 0.02, 161.0, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.02, erW[2], 14.0, 0.06, 344), [0.14, 0.20, 0.30, 0.92], 0.08);
+        const efW = this.toWorld(228.0, 0.08, 161.0, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(efW[0], 0.08, efW[2], 0.38, 0.30, 304), [0.20, 0.56, 0.84, 0.65], 0.1, 0.35);
       }
 
       // ============================================================
@@ -1521,8 +1528,8 @@
         const kW = this.getBldgExplode('wwtp');
         for (const wb of this.data.zones.wwtpBlocks) {
           // Keep NE emergency basin cleanly inside angled 连心路!
-          const x1 = wb.type === 'emerg' ? 174 : wb.x1;
-          const x2 = wb.type === 'emerg' ? 196 : wb.x2;
+          const x1 = wb.x1;
+          const x2 = wb.x2;
           const sx = x2 - x1, sz = wb.z2 - wb.z1;
           const w = this.toWorld((x1 + x2)/2, 0.17, (wb.z1 + wb.z2)/2, 1, true);
           if (wb.type === 'pool' || wb.type === 'emerg') {
@@ -1687,7 +1694,7 @@
           if (!showA(st.area)) continue;
           const bId = this.data.workshops[st.area] ? st.area : (st.area === 'lab' ? 'LAB-41' : null);
           const [rx, ry, rz] = bId ? this.getExplodeOffset(bId, st.area === 'lab' ? 5 : 4, true) : [0, 0, 0];
-          const sxPos = (st.id === 'DW001') ? 196 : st.x;
+          const sxPos = st.x;
           const w = this.toWorld(sxPos, st.y, st.z, 1, true);
           if (st.id === 'DW001') {
             this.drawMesh(this.meshBox, M4.trs(w[0], 0.2, w[2], 3.2, 2.2, 2.8), sim3d ? [0.85, 0.88, 0.90, 1] : [0.06, 0.78, 0.62, 0.95], 0.3, sim3d ? 0 : 0.35);
@@ -1731,7 +1738,7 @@
         if (isHov) emissive = Math.max(emissive, 0.22);
 
         const bId = this.getEqBldgId(eq);
-        const eqX = (eq.area === 'ws1') ? eq.x - 4 : eq.x;
+        const eqX = eq.x;
         const [wx, wy, wz] = this.toWorld(eqX, eq.y + 0.17, eq.z, eq.floor, !bId, bId);
 
         if (isSel || st.status === 'alarm') {
@@ -1830,7 +1837,7 @@
           const bId = this.data.workshops[g.area] ? g.area : null;
           const isExp = bId && this.getBldgExplode(bId) > 0.1;
           if (sim3d && gst.state === 'normal' && !isExp && this.dist > 140) continue;
-          const gxRaw = (g.area === 'ws1') ? g.x - 4 : g.x;
+          const gxRaw = g.x;
           const [gx, gy, gz] = this.toWorld(gxRaw, g.y, g.z, g.floor, !bId, bId);
           let col = g.type === 'toxic' ? [0.85, 0.30, 0.96, 0.92] : [0.16, 0.78, 0.48, 0.90];
           let em = sim3d ? 0.25 : 0.55;
@@ -1952,7 +1959,7 @@
         if (!isSel && !isHov && !isAl) continue;
         const bId = this.getEqBldgId(eq);
         const fixedY = !bId || eq.kind === 'warehouse' || eq.kind === 'aux_bldg' || eq.kind === 'pool';
-        const eqX = (eq.area === 'ws1') ? eq.x - 4 : eq.x;
+        const eqX = eq.x;
         const w = this.toWorld(eqX, eq.y + eq.sy + 1.0, eq.z, eq.floor, fixedY, bId);
         drawCallout(w[0], w[1], w[2], `${eq.id} · ${eq.shortName}`, isAl ? '#fca5a5' : '#22d3ee', isAl ? 'rgba(185,28,28,0.94)' : 'rgba(10,22,36,0.92)');
       }
@@ -1964,7 +1971,7 @@
           if (gst.state === 'normal' || shown >= 6) continue;
           shown++;
           const bId = this.data.workshops[g.area] ? g.area : null;
-          const gxRaw = (g.area === 'ws1') ? g.x - 4 : g.x;
+          const gxRaw = g.x;
           const w = this.toWorld(gxRaw, g.y + 1.8, g.z, g.floor, !bId, bId);
           drawCallout(w[0], w[1], w[2], `⚠ ${g.id} ${gst.val.toFixed(0)}${g.unit}`, '#fca5a5', 'rgba(185,28,28,0.95)');
         }
