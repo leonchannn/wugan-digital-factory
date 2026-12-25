@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>湖南吴赣药业 · 全厂智慧数字工厂 V6.0（航拍核准双风格沉浸版）</title>
+  <title>湖南吴赣药业 · 全厂航拍核准数字工厂 V5.0（真实仿真 / 修正科技双风格版）</title>
   <link rel="icon" type="image/png" href="assets/company_logo.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="theme-light">
-  <!-- Floating Frosted-Glass Top Header -->
+<body>
   <header class="topbar">
+    <button class="mob-drawer-btn" id="btnDrawerLeft">☰ 控制/台账</button>
     <div class="brand">
       <div class="brand-badge"><img src="assets/company_logo.png" alt="湖南吴赣药业" /></div>
       <div>
-        <h1>湖南吴赣药业 · 全厂数字工厂 V6.0</h1>
-        <div class="sub">长沙望城铜官基地 · 航拍核准真实仿真 &amp; 修正科技双风格 · 1011台账 / 154特设 / 95GDS</div>
+        <h1>湖南吴赣药业 · 全厂航拍核准数字工厂 V5.0（双风格可切换）</h1>
+        <div class="sub">100%按全厂实景航拍修正几何(梯形连心路/整体车间/C形五车间/坡顶仓库/冷却塔白雾/红土预留地) · 真实仿真 &amp; 修正科技风</div>
       </div>
     </div>
 
@@ -23,35 +23,32 @@
       <button class="nav-tab" data-view="split">3D+P&amp;ID</button>
       <button class="nav-tab" data-view="pid">2D P&amp;ID</button>
       <button class="nav-tab" data-view="floorplan">总图平面</button>
-      <button class="nav-tab" data-view="aerial">航拍实景</button>
+      <button class="nav-tab" data-view="aerial">航拍与总图</button>
     </nav>
 
-    <div class="top-right">
-      <div class="kpi-strip">
-        <div class="kpi-chip"><span class="k-lbl">一·缩合温</span><span class="k-val" id="kpiWs1">198 ℃</span></div>
-        <div class="kpi-chip"><span class="k-lbl">二·磺化温</span><span class="k-val" id="kpiWs2">44.5 ℃</span></div>
-        <div class="kpi-chip"><span class="k-lbl">仪表风</span><span class="k-val" id="kpiAir">0.72 MPa</span></div>
-        <div class="kpi-chip"><span class="k-lbl">DW001 COD</span><span class="k-val" id="kpiCod">142 mg/L</span></div>
-        <div class="kpi-chip"><span class="k-lbl">在线设备</span><span class="k-val" id="kpiRun">960/1011</span></div>
-        <div class="kpi-chip status-ok" id="kpiStatusChip"><span class="k-lbl">全厂状态</span><span class="k-val" id="kpiStatus">十区稳态运行</span></div>
-      </div>
-      <button class="drawer-toggle-btn" id="btnDrawerLeft">🎛 演练与台账</button>
-      <button class="drawer-toggle-btn" id="btnDrawerRight">📊 监测与档案</button>
+    <div class="kpi-strip">
+      <div class="kpi-chip"><span class="k-lbl">一·缩合釜温</span><span class="k-val" id="kpiWs1">198 ℃</span></div>
+      <div class="kpi-chip"><span class="k-lbl">二·磺化釜温</span><span class="k-val" id="kpiWs2">44.5 ℃</span></div>
+      <div class="kpi-chip"><span class="k-lbl">全厂仪表风</span><span class="k-val" id="kpiAir">0.72 MPa</span></div>
+      <div class="kpi-chip"><span class="k-lbl">DW001 COD</span><span class="k-val" id="kpiCod">142 mg/L</span></div>
+      <div class="kpi-chip"><span class="k-lbl">在线设备</span><span class="k-val" id="kpiRun">960/1011</span></div>
+      <div class="kpi-chip status-ok" id="kpiStatusChip"><span class="k-lbl">全厂状态</span><span class="k-val" id="kpiStatus">全厂十区稳态运行</span></div>
     </div>
+    <button class="mob-drawer-btn" id="btnDrawerRight">📊 档案</button>
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
   <main class="workspace">
-    <!-- Left Floating Glass Drawer -->
+    <!-- Left Sidebar -->
     <aside class="sidebar" id="sidebarPanel">
       <div class="drawer-mob-hdr">
-        <span>🎛 仿真控制 · 应急演练 · 设备台账</span>
+        <span>控制面板 · 应急演练 · 设备台账</span>
         <button class="drawer-close-btn" data-close-drawer>✕ 收起</button>
       </div>
 
       <section class="card">
-        <div class="card-title">五大安全动脉健康度 &amp; 仿真 <span class="badge">多装置耦合</span></div>
+        <div class="card-title">全厂五大安全动脉健康度 &amp; 仿真 <span class="badge">多装置耦合</span></div>
         <div class="artery-bar">
           <div class="artery-pill" id="artTank">罐区供料</div>
           <div class="artery-pill" id="artWs1">硝化正常</div>
@@ -64,51 +61,38 @@
           <button class="btn btn-sm active" data-speed="1">1×</button>
           <button class="btn btn-sm" data-speed="2">2×</button>
           <button class="btn btn-sm" data-speed="5">5×</button>
-          <button class="btn btn-sm active" data-mode="normal">正常生产</button>
-          <button class="btn btn-sm" data-mode="startup">联锁开车</button>
+          <button class="btn btn-sm active" data-mode="normal">正常连续生产</button>
+          <button class="btn btn-sm" data-mode="startup">全厂联锁开车</button>
         </div>
         <div class="control-group">
-          <label><span>全厂生产协同负荷</span><strong id="loadVal" style="color:var(--accent)">100%</strong></label>
+          <label><span>全厂生产协同负荷</span><strong id="loadVal" style="color:#22d3ee">100%</strong></label>
           <input type="range" id="loadSlider" min="50" max="120" value="100" step="5" />
         </div>
       </section>
 
       <section class="card">
         <div class="card-title">安环应急演练与 SIL1 联锁测试 <span class="badge badge-hot">10 场景</span></div>
-        <div class="sub-lbl">【重大危险源 · 罐区 / 仓库二 / 环保 / 公辅】</div>
+        <div class="sub-lbl" style="color:#fde68a">【重大危险源 · 罐区 / 仓库二 / 环保 / 公辅】</div>
         <div class="btn-row">
-          <button class="btn btn-sm btn-amber" data-fault="nh3_leak">☢ 液氨V260101A泄漏(喷淋倒罐)</button>
-          <button class="btn btn-sm btn-amber" data-fault="clso_leak">🧪 氯磺酸泄漏(联动停二车间)</button>
-          <button class="btn btn-sm btn-amber" data-fault="wh22_alarm">🧨 仓库二温感预警(四级源)</button>
-          <button class="btn btn-sm btn-amber" data-fault="wwtp_cod">💧 DW001 COD超标(切应急池)</button>
-          <button class="btn btn-sm btn-amber" data-fault="air_power_loss">⚡ 仪表风失压(启900kW柴发)</button>
+          <button class="btn btn-sm btn-amber" data-fault="nh3_leak">☢ 罐区液氨V260101A泄漏(喷淋倒罐)</button>
+          <button class="btn btn-sm btn-amber" data-fault="clso_leak">🧪 罐区氯磺酸泄漏(联动停二车间)</button>
+          <button class="btn btn-sm btn-amber" data-fault="wh22_alarm">🧨 仓库二硝酸铵/胍温感预警(四级源)</button>
+          <button class="btn btn-sm btn-amber" data-fault="wwtp_cod">💧 DW001 COD超标(切39#事故应急池)</button>
+          <button class="btn btn-sm btn-amber" data-fault="air_power_loss">⚡ 仪表风失压&lt;0.35MPa(启900kW柴发)</button>
         </div>
-        <div class="sub-lbl">【北京蓝图 LTSZ-19051 一/二/三车间 SIL1 联锁】</div>
+        <div class="sub-lbl" style="color:#fda4af">【北京蓝图 LTSZ-19051 一/二/三车间 SIL1 联锁】</div>
         <div class="btn-row">
-          <button class="btn btn-sm btn-danger" data-fault="ws1_nitration_hi">🔥 一·缩合釜≥225℃(SIS-101A)</button>
-          <button class="btn btn-sm btn-danger" data-fault="ws2_sulf_hi">🔥 二·磺化釜≥55℃(SIS-201A)</button>
-          <button class="btn btn-sm btn-danger" data-fault="ws2_nh3_gds">💨 二·胺化区有毒GDS报警</button>
-          <button class="btn btn-sm btn-danger" data-fault="ws3_conc_hi">⚠ 三·浓缩釜≥110℃(SIS-301)</button>
+          <button class="btn btn-sm btn-danger" data-fault="ws1_nitration_hi">🔥 一·缩合釜≥225℃(SIS-101A开底阀)</button>
+          <button class="btn btn-sm btn-danger" data-fault="ws2_sulf_hi">🔥 二·磺化釜≥55℃(SIS-201A急冷)</button>
+          <button class="btn btn-sm btn-danger" data-fault="ws2_nh3_gds">💨 二·胺化区有毒GDS报警(切氨排风)</button>
+          <button class="btn btn-sm btn-danger" data-fault="ws3_conc_hi">⚠ 三·浓缩釜≥110℃/低料重(SIS-301)</button>
           <button class="btn btn-sm btn-danger" data-fault="esd_trip">⛔ 全厂一键 ESD</button>
           <button class="btn btn-sm btn-ok" id="btnResetFault">↺ 一键复位恢复稳态</button>
         </div>
       </section>
 
       <section class="card">
-        <div class="card-title">3D 区域隔离 · 管廊介质 · 图层</div>
-        <div class="btn-row" style="margin-bottom:6px;">
-          <button class="btn btn-sm active" data-area3d="all">全厂</button>
-          <button class="btn btn-sm btn-danger" data-area3d="ws1">一车间</button>
-          <button class="btn btn-sm btn-danger" data-area3d="ws2">二车间</button>
-          <button class="btn btn-sm" data-area3d="ws3">三车间</button>
-          <button class="btn btn-sm" data-area3d="ws4">四车间</button>
-          <button class="btn btn-sm" data-area3d="ws5">五车间</button>
-          <button class="btn btn-sm btn-amber" data-area3d="tank">26-罐区</button>
-          <button class="btn btn-sm" data-area3d="utility">公辅</button>
-          <button class="btn btn-sm" data-area3d="wwtp">环保站</button>
-          <button class="btn btn-sm" data-area3d="warehouse">5座仓库</button>
-          <button class="btn btn-sm" data-area3d="lab">检测楼</button>
-        </div>
+        <div class="card-title">管廊介质高亮 &amp; 3D 图层控制</div>
         <div class="btn-row" style="margin-bottom:5px;">
           <button class="btn btn-sm active" data-line="all">全厂介质</button>
           <button class="btn btn-sm" data-line="tank">罐区供料</button>
@@ -122,16 +106,16 @@
           <label class="check-item"><input type="checkbox" id="chkPipes" checked /> 20条跨区流体管线</label>
           <label class="check-item"><input type="checkbox" id="chkGDS" checked /> 95套GDS有毒/可燃探头</label>
           <label class="check-item"><input type="checkbox" id="chkLabels" checked /> 建筑名称与炸开图标</label>
-          <label class="check-item"><input type="checkbox" id="chkWalls" checked /> 实景建筑外墙壳</label>
+          <label class="check-item"><input type="checkbox" id="chkWalls" checked /> 仓库/检测楼外墙壳</label>
           <label class="check-item"><input type="checkbox" id="chkExplode" /> 全厂建筑同时炸开</label>
           <label class="check-item"><input type="checkbox" id="chkStacks" checked /> DA001~017/DW001排口</label>
-          <label class="check-item"><input type="checkbox" id="chkContext" checked /> 红土预留地块/基础桩</label>
+          <label class="check-item"><input type="checkbox" id="chkContext" checked /> 二/三期预留地块</label>
         </div>
       </section>
 
-      <section class="card" style="flex:1;display:flex;flex-direction:column;min-height:220px;">
+      <section class="card" style="flex:1;display:flex;flex-direction:column;min-height:215px;">
         <div class="card-title">全厂 1011 项设备设施检索 <span class="badge" id="eqCountBadge">1011/1011</span></div>
-        <input type="text" class="search-input" id="eqSearch" placeholder="搜位号/名称（如 R110101A、V260101A、R120101A）" />
+        <input type="text" class="search-input" id="eqSearch" placeholder="搜位号/名称（如 R110101A、V260101A、R120101A、F410101A）" />
         <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:4px;">
           <select class="select-sm" id="eqAreaFilter">
             <option value="all">全厂10区 (1011)</option>
@@ -150,88 +134,100 @@
             <option value="all">全部 20 个工艺单元</option>
           </select>
         </div>
-        <label class="check-item" style="margin-bottom:5px;"><input type="checkbox" id="specialOnly" /> 仅显示 154 台特种设备（压力容器核准）</label>
+        <label class="check-item" style="margin-bottom:5px;"><input type="checkbox" id="specialOnly" /> 仅显示 154 台特种设备（压力容器台账核准）</label>
         <div class="eq-list" id="eqList" style="flex:1;"></div>
       </section>
     </aside>
 
-    <!-- 100% Full-Screen Center Stage -->
+    <!-- Center Stage -->
     <section class="stage">
       <div class="stage-views">
         <div class="view-pane" id="pane3d">
-          <button class="toolbar-fab" id="btnToggleToolbar">👁 工具栏</button>
+          <button class="toolbar-fab" id="btnToggleToolbar">👁 栏</button>
           <div class="stage-toolbar" id="toolbar3d">
             <div class="stage-pill">
-              <span class="pill-lbl pill-lbl-accent">🎨 风格</span>
-              <button class="btn btn-sm active" id="btnModeSim3d" data-rmode="sim3d">🛰 真实仿真</button>
-              <button class="btn btn-sm" id="btnModeClassic" data-rmode="classic">💠 修正第一版科技</button>
+              <span style="font-size:9.5px;color:#94a3b8;padding:0 3px;">区域聚焦</span>
+              <button class="btn btn-sm active" data-area3d="all">全厂总览</button>
+              <button class="btn btn-sm btn-danger" data-area3d="ws1">一车间(硝化)</button>
+              <button class="btn btn-sm btn-danger" data-area3d="ws2">二车间(磺胺)</button>
+              <button class="btn btn-sm" data-area3d="ws3">三车间(羟胺)</button>
+              <button class="btn btn-sm" data-area3d="ws4">四车间(丙酸钙)</button>
+              <button class="btn btn-sm" data-area3d="ws5">五车间(磺胺脒)</button>
+              <button class="btn btn-sm btn-amber" data-area3d="tank">罐区(19罐)</button>
+              <button class="btn btn-sm" data-area3d="utility">公用工程</button>
+              <button class="btn btn-sm" data-area3d="wwtp">环保污水站</button>
+              <button class="btn btn-sm" data-area3d="warehouse">5座仓库</button>
+              <button class="btn btn-sm" data-area3d="lab">检测楼</button>
             </div>
-            <div class="stage-pill">
-              <span class="pill-lbl">📍 视角</span>
-              <button class="btn btn-sm" data-preset="plant">↺ 全厂航拍</button>
-              <button class="btn btn-sm btn-amber" data-preset="tankDetail">🛢 26-罐区(19罐)</button>
-              <button class="btn btn-sm" data-preset="labGate">🏢 41-检测楼</button>
-              <button class="btn btn-sm btn-danger" data-preset="wsCore">🔥 一二车间</button>
-              <button class="btn btn-sm" data-preset="ws5">🏭 五车间C形</button>
-            </div>
-            <div class="stage-pill">
-              <span class="pill-lbl pill-lbl-accent">💥 建筑炸开</span>
-              <select id="explodeBldgSel" class="dock-select">
-                <option value="">正常外观 (未炸开)</option>
+            <div class="stage-pill" style="border-color:#0284c7;background:rgba(10,28,52,0.92);">
+              <span style="font-size:9.5px;color:#38bdf8;font-weight:700;padding:0 3px;">💥 建筑炸开</span>
+              <select id="explodeBldgSel" style="background:#09101f;color:#e2e8f0;border:1px solid #334155;border-radius:4px;font-size:10px;padding:2px 5px;max-width:168px;">
+                <option value="">不炸开 (正常外观)</option>
                 <option value="all">🌐 全厂所有建筑同时炸开</option>
-                <option value="ws1">11-一车间 (101/102·4F)</option>
-                <option value="ws2">12-二车间 (201/202·4F)</option>
-                <option value="ws3">13-三车间 (301/302·4F)</option>
-                <option value="ws4">14-四车间 (401/402·4F)</option>
-                <option value="ws5">15-五车间 (501~503·C形)</option>
-                <option value="utl">31/32-公用工程 (2F)</option>
-                <option value="wwtp">环保/纳滤/压滤车间</option>
-                <option value="WH-21">21-仓库一 (双跨坡顶)</option>
-                <option value="WH-22">22-仓库二 (四级重大源)</option>
-                <option value="WH-23">23-仓库三 (甲类坡顶)</option>
+                <option value="ws1">101/102车间 (一车间·4F)</option>
+                <option value="ws2">201/202车间 (二车间·4F)</option>
+                <option value="ws3">301/302车间 (三车间·4F)</option>
+                <option value="ws4">401/402车间 (四车间·4F)</option>
+                <option value="ws5">501/502/503车间 (五车间·4F)</option>
+                <option value="utl">31/32-公用工程车间 (2F)</option>
+                <option value="wwtp">环保/纳滤/压滤车间 (2F)</option>
+                <option value="WH-21">21-仓库一 (货架内部)</option>
+                <option value="WH-22">22-仓库二 (重大源内部)</option>
+                <option value="WH-23">23-仓库三 (甲类仓内部)</option>
                 <option value="WH-25">25-仓库五 (丙类4F)</option>
-                <option value="LAB-41">41-检测楼 (5F幕墙)</option>
+                <option value="LAB-41">41-检测楼 (蓝顶中庭5F)</option>
               </select>
-              <button class="btn btn-sm active" data-expmode="vertical">⬆ 垂直</button>
-              <button class="btn btn-sm" data-expmode="drawer">⬌ 抽屉</button>
-              <input type="range" id="explodeSlider" min="0" max="100" value="0" step="5" style="width:62px;accent-color:var(--accent-solid);" />
-              <span id="explodePct" style="font-size:10px;color:var(--accent);font-family:Consolas,monospace;min-width:26px;">0%</span>
-              <button class="btn btn-sm" id="btnCollapseBldg">✕ 收合</button>
+              <button class="btn btn-sm active" data-expmode="vertical" title="楼层垂直向上展开，俯瞰各层设备布局">⬆ 垂直炸开</button>
+              <button class="btn btn-sm" data-expmode="drawer" title="楼层水平错位抽屉展开，无遮挡查看每层设备">⬌ 抽屉展开</button>
+              <input type="range" id="explodeSlider" min="0" max="100" value="0" step="5" style="width:66px;accent-color:#22d3ee;" title="拖动调节建筑炸开间距" />
+              <span id="explodePct" style="font-size:9.5px;color:#38bdf8;font-family:Consolas,monospace;min-width:26px;">0%</span>
+              <button class="btn btn-sm" id="btnCollapseBldg" title="一键收合所有已炸开建筑">✕ 收合</button>
             </div>
             <div class="stage-pill">
-              <span class="pill-lbl">楼层</span>
-              <button class="btn btn-sm active" data-floor3d="all">全</button>
+              <span style="font-size:9.5px;color:#94a3b8;padding:0 3px;">3D车间楼层</span>
+              <button class="btn btn-sm active" data-floor3d="all">全层</button>
               <button class="btn btn-sm" data-floor3d="1">1F</button>
               <button class="btn btn-sm" data-floor3d="2">2F</button>
               <button class="btn btn-sm" data-floor3d="3">3F</button>
               <button class="btn btn-sm" data-floor3d="4">4F</button>
             </div>
+            <div class="stage-pill" style="border-color:#0ea5e9;background:rgba(10,24,46,0.94);">
+              <span style="font-size:9.5px;color:#38bdf8;font-weight:700;padding:0 3px;">🎨 建模风格</span>
+              <button class="btn btn-sm active" id="btnModeSim3d" data-rmode="sim3d" title="100%对照全厂航拍图：晴空穹顶、程序化纹理、梯形连心路、坡顶仓库、冷却塔动态白雾、红土预留地">🛰 真实仿真风格</button>
+              <button class="btn btn-sm" id="btnModeClassic" data-rmode="classic" title="修正第一版科技风格：采用航拍核准几何的深海蓝科技底盘、通透钢结构框架、发光工艺设备">💠 修正第一版科技风</button>
+            </div>
+            <div class="stage-pill">
+              <button class="btn btn-sm" data-preset="plant">↺ 航拍全厂视角</button>
+              <button class="btn btn-sm" data-preset="labGate">🏢 检测楼+南大门</button>
+              <button class="btn btn-sm" data-preset="tankDetail">🛢 罐区近景</button>
+              <button class="btn btn-sm" data-preset="wsCore">🔥 红区一二车间</button>
+            </div>
           </div>
           <canvas id="canvas3d"></canvas>
           <canvas id="canvasHud"></canvas>
-          <div class="stage-hint">单击任意建筑顶部「≡」图标即可单栋炸开查看内部 ｜ 顶部「演练与台账 / 监测与档案」一键展开悬浮侧栏 ｜ 左键旋转 · 右键平移 · 滚轮缩放</div>
+          <div class="stage-hint">点击任意建筑顶部「≡」分层图标可单栋炸开查看内部 ｜ 支持「垂直炸开 / 抽屉展开」与 1F~4F 分层透视 ｜ 左键旋转 · 右键平移 · 滚轮缩放</div>
         </div>
 
         <div class="view-pane hidden" id="panePid">
           <canvas id="canvasPid"></canvas>
-          <div class="stage-hint">湖南吴赣药业全厂工艺耦合动态 P&amp;ID ｜ 26-罐区 → 一~五车间 → 环保污水站/废气洗涤 ← 31/32公用工程 ｜ 点击节点联动定位</div>
+          <div class="stage-hint">湖南吴赣药业全厂工艺耦合动态 P&amp;ID ｜ 26-罐区(上) → 一~五车间(中) → 环保污水站/废气洗涤(右) ← 31/32公用工程(下) ｜ 点击节点联动定位</div>
         </div>
 
         <div class="view-pane hidden" id="paneFloor">
-          <div class="stage-toolbar top-dock">
+          <div class="stage-toolbar">
             <div class="stage-pill">
-              <span class="pill-lbl">平面范围</span>
+              <span style="font-size:9.5px;color:#94a3b8;padding:0 3px;">平面范围</span>
               <button class="btn btn-sm active" data-fpmode="plant">全厂总平面图</button>
-              <button class="btn btn-sm btn-amber" data-fpmode="tank">26-罐区(4格2排19罐)</button>
-              <button class="btn btn-sm" data-fpmode="ws1">一车间</button>
-              <button class="btn btn-sm" data-fpmode="ws2">二车间</button>
-              <button class="btn btn-sm" data-fpmode="ws3">三车间</button>
-              <button class="btn btn-sm" data-fpmode="ws4">四车间</button>
-              <button class="btn btn-sm" data-fpmode="ws5">五车间(C形)</button>
+              <button class="btn btn-sm" data-fpmode="tank">26-罐区(19罐+鹤管)</button>
+              <button class="btn btn-sm" data-fpmode="ws1">一车间(50×28m)</button>
+              <button class="btn btn-sm" data-fpmode="ws2">二车间(52×34m)</button>
+              <button class="btn btn-sm" data-fpmode="ws3">三车间(50×32m)</button>
+              <button class="btn btn-sm" data-fpmode="ws4">四车间(50×26m)</button>
+              <button class="btn btn-sm" data-fpmode="ws5">五车间(54×40m)</button>
               <button class="btn btn-sm" data-fpmode="wwtp">环保站+应急池</button>
             </div>
             <div class="stage-pill">
-              <span class="pill-lbl">楼层</span>
+              <span style="font-size:9.5px;color:#94a3b8;padding:0 3px;">楼层</span>
               <button class="btn btn-sm active" data-fpfloor="1">1F</button>
               <button class="btn btn-sm" data-fpfloor="2">2F</button>
               <button class="btn btn-sm" data-fpfloor="3">3F</button>
@@ -239,7 +235,7 @@
             </div>
           </div>
           <canvas id="canvasFloor"></canvas>
-          <div class="stage-hint">已按航拍图修正梯形连心路、西→东4格2排19罐、朝西C形五车间、DA001~017/DW001排口及95套GDS探头</div>
+          <div class="stage-hint">完整还原华城路/连心路/白杨路、南北大门、5条架空主干管廊、红橙黄蓝风险分区、DA001~017/DW001排口及95套GDS探头</div>
         </div>
 
         <div class="view-pane hidden" id="paneAerial">
@@ -248,7 +244,7 @@
               <img src="assets/aerial_overview1.jpg" alt="湖南吴赣药业全厂航拍正射总览" onclick="openLightbox(this.src)" />
               <div class="cap">
                 <h3>湖南吴赣药业全厂无人机正射航拍总览（全厂鸟瞰.jpg · 点击放大）</h3>
-                <p>实景核准全厂空间格局：北侧为 <strong>26-罐区（西→东4格2排19罐+Ω管桥+8鹤管）</strong>、<strong>25-仓库五</strong> 与 <strong>环保污水处理站</strong>；中段为 <strong>一~五生产车间</strong>、<strong>公用工程冷却塔白雾</strong> 与 <strong>坡顶仓库一~三</strong>；东南角为 <strong>41-检测楼</strong>，东侧临梯形斜向 <strong>连心路</strong>。</p>
+                <p>实景核准全厂空间格局：北侧（图右）为 <strong>26-罐区</strong>（6座500m³白色立罐 + 3座200m³氯磺酸罐 + 6座100m³甲类溶剂罐 + 3座50m³液氨卧罐）、<strong>25-仓库五</strong> 与 <strong>环保污水处理站</strong>；中段为 <strong>一~五生产车间</strong>、<strong>公用工程一/二（冷却塔白汽）</strong> 与 <strong>仓库一~三</strong>；东南角（图左下）为 5层玻璃中庭 <strong>41-检测楼</strong>。</p>
               </div>
             </div>
             <div class="aerial-card">
@@ -262,7 +258,7 @@
               <img src="assets/aerial_workshops.jpg" alt="生产车间与架空管廊鸟瞰" onclick="openLightbox(this.src)" />
               <div class="cap">
                 <h3>核心生产车间群、公用工程冷却塔与主干管廊实景（生产车间鸟瞰2.jpg）</h3>
-                <p>清晰可见西/东两条南北主干管廊、公用工程冷却塔白雾及红土预留地块。</p>
+                <p>清晰可见西/东两条南北主干管廊、中段公辅管廊、公用工程冷却塔及东中二期预留地块。</p>
               </div>
             </div>
             <div class="aerial-card">
@@ -283,14 +279,24 @@
               <img src="assets/aerial_overview2.jpg" alt="全厂鸟瞰视角二" onclick="openLightbox(this.src)" />
               <div class="cap">
                 <h3>全厂高空全景航拍（全厂鸟瞰1.jpg）</h3>
-                <p>多角度核对一~五车间屋面废气洗涤塔、仓库坡顶及厂区环形消防通道。</p>
+                <p>多角度核对一~五车间屋面废气洗涤塔、仓库屋面及厂区环形消防通道。</p>
               </div>
             </div>
             <div class="aerial-card">
               <img src="assets/aerial_overview3.jpg" alt="全厂鸟瞰视角三" onclick="openLightbox(this.src)" />
               <div class="cap">
                 <h3>全厂东侧视角航拍（全厂鸟瞰2.jpg）</h3>
-                <p>连心路沿线车间一、车间二、红土预留地块与检测楼外立面核准。</p>
+                <p>连心路沿线车间一、车间二、预留地块与检测楼外立面核准。</p>
+              </div>
+            </div>
+            <div class="aerial-card" style="grid-column:1 / -1;">
+              <div class="cap">
+                <h3>湖南吴赣药业数字工厂模型数据核准口径总览</h3>
+                <p>
+                  1. <strong>设备与特种设备台账（100% 源表驱动）</strong>：自动解析《生产设备一览表.xlsx》（10个工作表）与《特种设备一览表.xlsx》，共接入 <strong>1,011 项实体设备设施</strong>，其中 <strong>154 台压力容器特种设备</strong>全部精准匹配出厂编号与检定周期。<br>
+                  2. <strong>两重点一重大与 SIL1 联锁</strong>：完整还原北京蓝图工程设计（<code>LTSZ-19051-01/02/03-IC-LS-01</code>）车间一硝化缩合釜（≥225℃）、车间二氯磺酸磺化釜（≥55℃）、车间三羟胺浓缩釜（≥110℃/≤1525kg）SIL1 联锁逻辑，以及 <strong>26-罐区三级重大危险源（R=29.60）</strong>、<strong>22-仓库二四级重大危险源（R=6.60）</strong>、<strong>24-仓库四（乙烯基乙醚）</strong>。<br>
+                  3. <strong>安全仪表与环保监测</strong>：完整接入 <strong>95 套真实 GDS 探头</strong>（50套有毒气体 + 45套可燃气体，源自《安全设施可燃、有毒探头.xlsx》）、38 项 DCS 关键监控点位、DA001~DA017 有组织废气排口及 DW001 废水在线监测。
+                </p>
               </div>
             </div>
           </div>
@@ -298,10 +304,10 @@
       </div>
     </section>
 
-    <!-- Right Floating Glass Inspector Drawer -->
+    <!-- Right Inspector -->
     <aside class="inspector" id="inspectorPanel">
       <div class="drawer-mob-hdr">
-        <span>📊 设备档案 · DCS 监测 · SIL1 联锁</span>
+        <span>设备档案 · DCS · SIS联锁</span>
         <button class="drawer-close-btn" data-close-drawer>✕ 收起</button>
       </div>
 
@@ -318,7 +324,7 @@
       <section class="card">
         <div class="card-title">
           <span>全厂 DCS 监控点位 (38点)</span>
-          <select id="dcsAreaSel" class="dock-select">
+          <select id="dcsAreaSel" style="background:#09101f;color:#e2e8f0;border:1px solid #334155;border-radius:4px;font-size:10px;padding:1px 4px;">
             <option value="all">全厂 (38)</option>
             <option value="tank">罐区 (6)</option>
             <option value="ws1">一车间 (6)</option>

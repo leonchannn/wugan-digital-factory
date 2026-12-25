@@ -515,8 +515,8 @@
                      + base * uEmissive;
 
             float d = length(uEye - vWorldPos);
-            float fog = clamp((d - 350.0) / 700.0, 0.0, 0.38);
-            vec3 fogCol = vec3(0.78, 0.81, 0.82);
+            float fog = clamp((d - 500.0) / 680.0, 0.0, 0.24);
+            vec3 fogCol = vec3(0.106, 0.157, 0.235);
             col = mix(col, fogCol, fog);
             outColor = vec4(col, uColor.a);
           } else {
@@ -1257,24 +1257,9 @@
       const vp = M4.multiply(proj, view);
 
       if (sim3d) {
-        gl.clearColor(0.68, 0.78, 0.86, 1.0);
+        // Clean Deep Slate-Navy Architectural Sand-Table Backdrop (#1b283c — exact match to reference image!)
+        gl.clearColor(0.106, 0.157, 0.235, 1.0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        let fx = this.target[0]-eye[0], fy = this.target[1]-eye[1], fz = this.target[2]-eye[2];
-        const fl = Math.hypot(fx, fy, fz) || 1; fx/=fl; fy/=fl; fz/=fl;
-        let rx = -fz, ry = 0, rz = fx;
-        const rl = Math.hypot(rx, rz) || 1; rx/=rl; rz/=rl;
-        const ux = ry*fz - rz*fy, uy = rz*fx - rx*fz, uz = rx*fy - ry*fx;
-        gl.disable(gl.DEPTH_TEST);
-        gl.depthMask(false);
-        gl.useProgram(this.skyProg);
-        gl.uniform3fv(this.skyU.fwd, [fx, fy, fz]);
-        gl.uniform3fv(this.skyU.right, [rx, ry, rz]);
-        gl.uniform3fv(this.skyU.up, [ux, uy, uz]);
-        gl.uniform1f(this.skyU.thf, Math.tan(fovRad * 0.5));
-        gl.uniform1f(this.skyU.asp, aspect);
-        gl.bindVertexArray(this.skyVao);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-        gl.depthMask(true);
       } else {
         gl.clearColor(0.048, 0.074, 0.118, 1.0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -1290,18 +1275,18 @@
       gl.uniform1f(this.uSimMode, sim3d ? 1.0 : 0.0);
 
       const C = {
-        lawn:         [0.34, 0.46, 0.18, 1.0],
-        asphalt:      [0.26, 0.28, 0.31, 1.0],
-        asphaltMuni:  [0.29, 0.31, 0.34, 1.0],
-        concretePad:  [0.73, 0.74, 0.74, 1.0],
-        wallConcrete: [0.76, 0.79, 0.83, 1.0],
-        wallGray:     [0.66, 0.70, 0.74, 1.0],
-        roofDeck:     [0.64, 0.63, 0.59, 1.0],
-        roofSteel:    [0.70, 0.73, 0.76, 1.0],
+        lawn:         [0.37, 0.63, 0.20, 1.0],
+        asphalt:      [0.21, 0.23, 0.26, 1.0],
+        asphaltMuni:  [0.24, 0.26, 0.29, 1.0],
+        concretePad:  [0.75, 0.76, 0.77, 1.0],
+        wallConcrete: [0.78, 0.80, 0.84, 1.0],
+        wallGray:     [0.67, 0.70, 0.74, 1.0],
+        roofDeck:     [0.66, 0.65, 0.61, 1.0],
+        roofSteel:    [0.72, 0.75, 0.78, 1.0],
         windowDark:   [0.15, 0.21, 0.27, 1.0],
         steel:        [0.46, 0.52, 0.58, 1.0],
-        slab:         [0.68, 0.71, 0.74, 1.0],
-        slabExp:      [0.82, 0.86, 0.90, 0.94],
+        slab:         [0.70, 0.73, 0.76, 1.0],
+        slabExp:      [0.84, 0.87, 0.91, 0.94],
         waterDark:    [0.11, 0.16, 0.21, 0.92],
         waterBio:     [0.34, 0.38, 0.31, 0.90],
         waterBlue:    [0.16, 0.48, 0.58, 0.88],
@@ -1309,101 +1294,67 @@
 
       const showA = a => this.isAreaShown(a);
       const pulse = 0.5 + 0.5 * Math.sin(timeSec * 6.5);
-      // Angle of 连心路 (East Municipal Road — NW-to-SE trapezoid!)
-      const eastRoadAng = Math.atan2(44.0, 310.0); // ~0.141 rad
+      // Angle of 连心路 (East Boundary — NW-to-SE trapezoid!)
+      const eastRoadAng = Math.atan2(44.0, 310.0);
 
       // ============================================================
-      // 1. GROUND TERRAIN, TRAPEZOIDAL CAMPUS, ROADS & NEIGHBORS
+      // 1. CLEAN ARCHITECTURAL SAND-TABLE PLINTH (Exact Match to Reference Studio Image!)
       // ============================================================
       if (sim3d) {
-        // Vast Hunan red-brown earth surrounding the industrial base (matches both full aerial photos!)
-        this.drawMesh(this.meshBox, M4.trs(0, -0.55, 0, 760, 0.42, 760), [0.58, 0.38, 0.25, 1], 0.04, 0, 6);
+        // Crisp dark-slate architectural plinth thickness + bright manicured green lawn top
+        this.drawMesh(this.meshBox, M4.trs(2, -1.60, 0, 244, 1.48, 318), [0.16, 0.21, 0.29, 1.0], 0.08);
+        this.drawMesh(this.meshBox, M4.trs(2, -0.14, 0, 244, 0.18, 318), C.lawn, 0.04, 0, 2);
 
-        // Campus concrete/earth industrial apron + manicured green lawn in front of 41-检测楼
-        this.drawMesh(this.meshBox, M4.trs(-8, -0.14, 0, 224, 0.16, 314), [0.64, 0.62, 0.56, 1], 0.06, 0, 5);
-        // Manicured green lawn around 41-检测楼 (South & East courtyard!)
-        const lW = this.toWorld(196, -0.05, 36, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(lW[0], -0.05, lW[2], 82, 0.14, 56), C.lawn, 0.04, 0, 2);
-        // Green landscape strip between East Main Road and 41-检测楼 / Workshops
-        const stripW = this.toWorld(154, -0.02, 130, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(stripW[0], -0.02, stripW[2], 14, 0.10, 210), C.lawn, 0.04, 0, 2);
-
-        // Internal & North/South Municipal Asphalt Roads (skip straight East road — we draw angled 连心路 below!)
+        // Internal Campus Asphalt Roads (cleanly trimmed inside the sand-table plinth!)
         for (const r of this.data.zones.roads) {
-          if (r.name.includes('连 心 路') || r.name.includes('东侧环道')) continue;
+          if (r.type === 'municipal' || r.name.includes('东侧环道')) continue;
           const sx = r.x2 - r.x1, sz = r.z2 - r.z1;
-          const w = this.toWorld((r.x1 + r.x2)/2, 0.03, (r.z1 + r.z2)/2, 1, true);
-          const isMuni = (r.type === 'municipal');
-          this.drawMesh(this.meshBox, M4.trs(w[0], isMuni ? 0.01 : 0.04, w[2], sx, 0.07, sz), isMuni ? C.asphaltMuni : C.asphalt, 0.06, 0, 1);
-          if (isMuni) {
-            const yL = 0.095;
-            this.drawMesh(this.meshBox, M4.trs(w[0], yL, w[2] - 0.25, sx, 0.02, 0.22), [0.90, 0.72, 0.16, 1], 0.05);
-            this.drawMesh(this.meshBox, M4.trs(w[0], yL, w[2] + 0.25, sx, 0.02, 0.22), [0.90, 0.72, 0.16, 1], 0.05);
-            for (let lx = -sx/2 + 6; lx < sx/2 - 4; lx += 11) {
-              this.drawMesh(this.meshBox, M4.trs(w[0] + lx, yL, w[2] - 3.6, 4.8, 0.02, 0.18), [0.92, 0.94, 0.96, 0.9], 0.05);
-              this.drawMesh(this.meshBox, M4.trs(w[0] + lx, yL, w[2] + 3.6, 4.8, 0.02, 0.18), [0.92, 0.94, 0.96, 0.9], 0.05);
-            }
-          }
+          const w = this.toWorld((r.x1 + r.x2)/2, 0.04, (r.z1 + r.z2)/2, 1, true);
+          this.drawMesh(this.meshBox, M4.trs(w[0], 0.04, w[2], sx, 0.07, sz), C.asphalt, 0.06, 0, 1);
+        }
+        // Angled East Internal Perimeter Road inside the trapezoidal east boundary
+        const eMidZ = 161;
+        const eInW = this.toWorld(eastFenceX(eMidZ) - 4.0, 0.04, eMidZ, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(eInW[0], 0.04, eInW[2], 7.0, 0.07, 304, eastRoadAng), C.asphalt, 0.06, 0, 1);
+
+        // Clean light-gray concrete ground pads under core production zones
+        for (const [wsId, ws] of Object.entries(this.data.workshops)) {
+          if (!showA(wsId)) continue;
+          const x0 = wsId === 'ws1' ? ws.x0 - 4 : ws.x0;
+          const xL = wsId === 'ws1' ? ws.length - 2 : ws.length;
+          const pw = this.toWorld(x0 + xL/2, 0.11, ws.z0 + ws.width/2, 1, true);
+          this.drawMesh(this.meshBox, M4.trs(pw[0], 0.11, pw[2], xL + 4, 0.07, ws.width + 4), C.concretePad, 0.05, 0, 5);
         }
 
-        // ANGLED 连心路 (East Municipal Boulevard — exact NW-to-SE diagonal from Photo 1 & 2!)
-        const eMidZ = 161, eMidX = eastFenceX(eMidZ) + 9.0;
-        const erW = this.toWorld(eMidX, 0.02, eMidZ, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.02, erW[2], 15.0, 0.07, 348, eastRoadAng), C.asphaltMuni, 0.06, 0, 1);
-        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.095, erW[2], 0.45, 0.02, 344, eastRoadAng), [0.90, 0.72, 0.16, 1], 0.05);
-        // Angled East Internal Perimeter Road inside fence
-        const eInW = this.toWorld(eastFenceX(eMidZ) - 4.0, 0.04, eMidZ, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(eInW[0], 0.04, eInW[2], 6.5, 0.06, 306, eastRoadAng), C.asphalt, 0.06, 0, 1);
-
-        // Neighboring Blue-Roofed Construction Sheds & Warehouse East of 连心路 (distinctive in Photo 1 & 2 top-right!)
-        const nb1 = this.toWorld(228, 0.05, 272, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(nb1[0], 0.05, nb1[2], 7.5, 5.2, 46, eastRoadAng), [0.86, 0.88, 0.90, 1], 0.12);
-        this.drawMesh(this.meshGable, M4.trs(nb1[0], 5.25, nb1[2], 46.4, 1.6, 8.2, eastRoadAng + Math.PI/2), [0.22, 0.46, 0.72, 1], 0.35);
-        const nb2 = this.toWorld(262, 0.05, 196, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(nb2[0], 0.05, nb2[2], 24, 8.5, 18, eastRoadAng), [0.85, 0.87, 0.90, 1], 0.12);
-        this.drawMesh(this.meshGable, M4.trs(nb2[0], 8.55, nb2[2], 24.4, 2.2, 18.4, eastRoadAng), [0.76, 0.79, 0.82, 1], 0.35, 0, 8);
-
-        // White/Yellow Diagonal Hatched Fire-Lane along Entrance Avenue & Outside South Gate (Photo 1 & 2!)
+        // White/Yellow Diagonal Hatched Fire-Lane along Entrance Avenue
         const sgIn = this.toWorld(154, 0.11, 28, 1, true);
         for (let gi = -12; gi <= 12; gi += 2.8) {
           this.drawMesh(this.meshBox, M4.trs(sgIn[0], 0.125, sgIn[2] + gi, 12, 0.02, 0.16,  0.72), [0.92, 0.88, 0.62, 0.75], 0.05);
           this.drawMesh(this.meshBox, M4.trs(sgIn[0], 0.125, sgIn[2] + gi, 12, 0.02, 0.16, -0.72), [0.92, 0.88, 0.62, 0.75], 0.05);
         }
-        const sgOut = this.toWorld(150, 0.11, 5.5, 1, true);
-        for (let gi = -10; gi <= 10; gi += 2.8) {
-          this.drawMesh(this.meshBox, M4.trs(sgOut[0] + gi, 0.125, sgOut[2], 12, 0.02, 0.16,  0.72), [0.92, 0.88, 0.62, 0.75], 0.05);
-          this.drawMesh(this.meshBox, M4.trs(sgOut[0] + gi, 0.125, sgOut[2], 12, 0.02, 0.16, -0.72), [0.92, 0.88, 0.62, 0.75], 0.05);
-        }
-        // Crisp white zebra crosswalk stripes on East Main Road (Photo 2!)
+        // Crisp white zebra crosswalk stripes on East Main Road
         for (const czCross of [42, 68, 102]) {
           const cw = this.toWorld(152, 0.12, czCross, 1, true);
           for (let xi = -4.2; xi <= 4.2; xi += 1.4) {
             this.drawMesh(this.meshBox, M4.trs(cw[0] + xi, 0.12, cw[2], 0.55, 0.02, 2.8), [0.94, 0.95, 0.96, 0.9], 0.05);
           }
         }
-        // Parked cars near South Gate
-        this.drawCar(160, 4.0, 0.0, [0.92, 0.94, 0.96, 1]);
-        this.drawCar(160, 6.4, 0.0, [0.18, 0.22, 0.26, 1]);
-        this.drawCar(160, 8.8, 0.0, [0.88, 0.90, 0.92, 1]);
 
-        // Angled East Perimeter Fence + South/North Fence Pillars + Roadside Trees
-        const fenceCol = [0.76, 0.78, 0.80, 1.0];
-        for (let z = 14; z <= 310; z += 14) {
-          const ex = eastFenceX(z);
-          const pE = this.toWorld(ex, 0.1, z, 1, true);
-          this.drawMesh(this.meshBox, M4.trs(pE[0], 0.1, pE[2], 0.55, 2.2, 0.55), fenceCol, 0.08);
-          if (z % 28 === 14) {
-            this.drawTree(ex + 2.4, z, 1.05, 'broad');
-            this.drawTree(ex + 16.5, z + 6, 1.05, 'broad');
-          }
-        }
-        for (let x = 14; x <= 236; x += 14) {
-          if (Math.abs(x - 156) > 14) {
-            const pS = this.toWorld(x, 0.1, 10, 1, true);
-            this.drawMesh(this.meshBox, M4.trs(pS[0], 0.1, pS[2], 0.55, 2.2, 0.55), fenceCol, 0.08);
-            if (x % 28 === 14) this.drawTree(x, 8.0, 0.92, 'broad');
-          }
-        }
+        // Crisp Clean White Architectural Perimeter Boundary Wall tracing the trapezoidal plinth!
+        const wallC = [0.88, 0.90, 0.92, 1.0];
+        const wWest = this.toWorld(5.5, 0.08, 161, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wWest[0], 0.08, wWest[2], 0.65, 1.45, 306), wallC, 0.08);
+        const wNorth = this.toWorld(102, 0.08, 313, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wNorth[0], 0.08, wNorth[2], 194, 1.45, 0.65), wallC, 0.08);
+        const wSouth = this.toWorld(122, 0.08, 9, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wSouth[0], 0.08, wSouth[2], 234, 1.45, 0.65), wallC, 0.08);
+        const wEast = this.toWorld(eastFenceX(161), 0.08, 161, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(wEast[0], 0.08, wEast[2], 0.65, 1.45, 308, eastRoadAng), wallC, 0.08);
+
+        // Subtle landscaped accent trees near 41-检测楼 entrance
+        this.drawTree(174, 15, 0.85, 'cypress');
+        this.drawTree(208, 15, 0.92, 'broad');
+        this.drawTree(218, 22, 0.95, 'broad');
       } else {
         // Style 2 (Corrected V1.0 Classic Dark Tech SCADA Base — same trapezoidal angled 连心路!)
         this.drawMesh(this.meshBox, M4.trs(0, -0.35, 0, 270, 0.32, 355), [0.075, 0.11, 0.17, 1], 0.12);
@@ -1901,21 +1852,21 @@
       ctx.scale(this.dpr, this.dpr);
       ctx.clearRect(0, 0, this.w, this.h);
 
-      // 1. Top-Right Compass Rose (positioned cleanly below the floating V6.0 top header!)
-      const cpx = this.w - 34, cpy = 104;
+      // 1. Top-Right Compass Rose
+      const cpx = this.w - 34, cpy = 38;
       ctx.save();
       ctx.translate(cpx, cpy);
-      ctx.fillStyle = 'rgba(15,23,42,0.74)'; ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.lineWidth = 1.2;
+      ctx.fillStyle = 'rgba(15,23,42,0.78)'; ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.rotate(this.yaw);
       ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0, -13); ctx.lineTo(4.2, 0); ctx.lineTo(-4.2, 0); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(0, 13); ctx.lineTo(4.2, 0); ctx.lineTo(-4.2, 0); ctx.closePath(); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = this.renderMode === 'sim3d' ? '#1e293b' : '#cbd5e1';
+      ctx.fillStyle = '#cbd5e1';
       ctx.font = '700 9px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('N', cpx, cpy - 22);
 
-      // 2. Clickable Layer-Explode Circular Icons (≡) + Crisp Building Labels
+      // 2. Clickable Layer-Explode Circular Icons (≡) + Sleek Dark-Navy Pill Labels (exact match to reference!)
       const badgeList = [];
       if (this.showLabels) {
         for (const b of EXPLODABLE_BUILDINGS) {
@@ -1928,31 +1879,34 @@
 
           const isExp = k > 0.1;
           const isHov = this.hoveredBldgBadge === b.id;
-          badgeList.push({ id: b.id, x: p.x, y: p.y - 12 });
+          badgeList.push({ id: b.id, x: p.x, y: p.y - 14 });
 
           ctx.save();
-          ctx.beginPath(); ctx.arc(p.x, p.y - 12, isHov ? 13 : 11, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(p.x, p.y - 14, isHov ? 12.5 : 10.5, 0, Math.PI * 2);
           ctx.fillStyle = isExp ? '#0284c7' : (isHov ? '#0ea5e9' : 'rgba(248, 250, 252, 0.94)');
           ctx.fill();
-          ctx.strokeStyle = isExp ? '#38bdf8' : '#334155'; ctx.lineWidth = 1.5; ctx.stroke();
-          ctx.strokeStyle = isExp || isHov ? '#fff' : '#334155'; ctx.lineWidth = 1.3;
-          for (const dy of [-3.2, 0, 3.2]) {
+          ctx.strokeStyle = isExp ? '#38bdf8' : '#334155'; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.strokeStyle = isExp || isHov ? '#fff' : '#334155'; ctx.lineWidth = 1.25;
+          for (const dy of [-3.0, 0, 3.0]) {
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y - 12 + dy - 2.2);
-            ctx.lineTo(p.x + 5.2, p.y - 12 + dy);
-            ctx.lineTo(p.x, p.y - 12 + dy + 2.2);
-            ctx.lineTo(p.x - 5.2, p.y - 12 + dy);
+            ctx.moveTo(p.x, p.y - 14 + dy - 2.0);
+            ctx.lineTo(p.x + 5.0, p.y - 14 + dy);
+            ctx.lineTo(p.x, p.y - 14 + dy + 2.0);
+            ctx.lineTo(p.x - 5.0, p.y - 14 + dy);
             ctx.closePath(); ctx.stroke();
           }
           ctx.restore();
 
-          const lbl = isExp ? `${b.name} [已炸开·点击收合]` : b.name;
+          const lbl = isExp ? `${b.name} [已炸开]` : b.name;
           ctx.font = '700 10.5px "Microsoft YaHei", sans-serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(10, 18, 30, 0.88)';
-          ctx.strokeText(lbl, p.x, p.y + 8);
-          ctx.fillStyle = isExp ? '#38e8ff' : '#ffffff';
-          ctx.fillText(lbl, p.x, p.y + 8);
+          const tw = ctx.measureText(lbl).width + 14;
+          const bx = p.x - tw/2, by = p.y;
+          ctx.fillStyle = isExp ? 'rgba(2, 72, 118, 0.94)' : 'rgba(13, 27, 46, 0.88)';
+          ctx.beginPath(); ctx.roundRect(bx, by, tw, 19, 4); ctx.fill();
+          ctx.strokeStyle = isExp ? '#38e8ff' : 'rgba(148, 197, 240, 0.58)'; ctx.lineWidth = 1.1; ctx.stroke();
+          ctx.fillStyle = isExp ? '#e0faff' : '#f8fafc';
+          ctx.fillText(lbl, p.x, by + 9.8);
         }
       }
       this.lastBadgeList = badgeList;

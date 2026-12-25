@@ -38,12 +38,11 @@
 
     getTransform() {
       const b = this.getBounds();
-      const padX = 36, topSafe = 132, botSafe = 54;
+      const padX = 36, padY = 52;
       const wM = b.xMax - b.xMin, hM = b.zMax - b.zMin;
-      const availH = Math.max(120, this.ch - topSafe - botSafe);
-      const scale = Math.min((this.cw - padX * 2) / wM, availH / hM);
+      const scale = Math.min((this.cw - padX * 2) / wM, (this.ch - padY * 2) / hM);
       const ox = (this.cw - wM * scale) / 2 - b.xMin * scale;
-      const oy = topSafe + (availH - hM * scale) / 2 + b.zMax * scale;
+      const oy = (this.ch - hM * scale) / 2 + b.zMax * scale;
       return { scale, ox, oy, b };
     }
 
@@ -111,7 +110,7 @@
             ? `${this.data.workshops[this.mode].name} — ${this.floor}F 设备与 GDS 位点平面图`
             : (this.mode === 'tank' ? '26-罐区平面图（三级重大危险源 R=29.60 · 19大罐 + 泵廊 + 8座鹤管）' : '环保污水处理站与 39-事故应急池 / DW001 平面图'));
       ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12.5px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(title, 20, 124);
+      ctx.fillText(title, 16, 22);
 
       // Roads & Trapezoidal Fence (Exact angled 连心路 matching full-site aerial photos!)
       if (!this.data.workshops[this.mode]) {
