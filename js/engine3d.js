@@ -1313,13 +1313,13 @@
           this.drawMesh(this.meshBox, M4.trs(w[0], 0.04, w[2], sx, 0.07, sz), C.asphalt, 0.06, 0, 1);
         }
 
-        // Straight East Municipal Boulevard 连心路 (x=232..246, north-south aligned with east fence!)
+        // Straight East Municipal Boulevard 连心路 (x=232..246, cropped flush with sand-table plinth z=9..313!)
         const erW = this.toWorld(239.0, 0.03, 161, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.03, erW[2], 14.0, 0.07, 344), C.asphaltMuni, 0.06, 0, 1);
-        // Double yellow centerline + dashed lane lines on straight 连心路
-        this.drawMesh(this.meshBox, M4.trs(erW[0] - 0.22, 0.095, erW[2], 0.22, 0.02, 340), [0.90, 0.72, 0.16, 1], 0.05);
-        this.drawMesh(this.meshBox, M4.trs(erW[0] + 0.22, 0.095, erW[2], 0.22, 0.02, 340), [0.90, 0.72, 0.16, 1], 0.05);
-        for (let lz = -162; lz <= 162; lz += 14) {
+        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.03, erW[2], 14.0, 0.07, 304), C.asphaltMuni, 0.06, 0, 1);
+        // Double yellow centerline + dashed lane lines cropped with 连心路
+        this.drawMesh(this.meshBox, M4.trs(erW[0] - 0.22, 0.095, erW[2], 0.22, 0.02, 302), [0.90, 0.72, 0.16, 1], 0.05);
+        this.drawMesh(this.meshBox, M4.trs(erW[0] + 0.22, 0.095, erW[2], 0.22, 0.02, 302), [0.90, 0.72, 0.16, 1], 0.05);
+        for (let lz = -148; lz <= 148; lz += 14) {
           this.drawMesh(this.meshBox, M4.trs(erW[0] - 3.4, 0.095, erW[2] + lz, 0.18, 0.02, 5.2), [0.92, 0.94, 0.96, 0.88], 0.05);
           this.drawMesh(this.meshBox, M4.trs(erW[0] + 3.4, 0.095, erW[2] + lz, 0.18, 0.02, 5.2), [0.92, 0.94, 0.96, 0.88], 0.05);
         }
@@ -1377,7 +1377,7 @@
         }
         // Straight north-south 连心路 & rectangular east fence in classic mode
         const erW = this.toWorld(239.0, 0.02, 161.0, 1, true);
-        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.02, erW[2], 14.0, 0.06, 344), [0.14, 0.20, 0.30, 0.92], 0.08);
+        this.drawMesh(this.meshBox, M4.trs(erW[0], 0.02, erW[2], 14.0, 0.06, 304), [0.14, 0.20, 0.30, 0.92], 0.08);
         const efW = this.toWorld(228.0, 0.08, 161.0, 1, true);
         this.drawMesh(this.meshBox, M4.trs(efW[0], 0.08, efW[2], 0.38, 0.30, 304), [0.20, 0.56, 0.84, 0.65], 0.1, 0.35);
       }
@@ -1549,12 +1549,25 @@
           } else {
             if (sim3d) {
               this.drawShadow(w[0], w[2], sx, sz, wb.h);
-              const [ex, ey, ez] = this.getExplodeOffset('wwtp', 2, false);
-              this.drawMesh(this.meshBox, M4.trs(w[0], 0.17, w[2], sx, 0.20, sz), C.slab, 0.1, 0, 5);
-              this.drawStoryFacade(w[0], 0.17, w[2], sx, sz, wb.h, C.wallConcrete, C.windowDark, 4, 3, kW, this.showClosedWalls, 1);
-              this.drawParapetRoof(w[0]+ex, wb.h + 0.17 + ey, w[2]+ez, sx + 0.2, sz + 0.2, C.wallConcrete, C.roofDeck, 0.65, 0.38, Math.max(0.2, 1 - kW*0.75));
+              if (wb.id === 'WW-BLR') {
+                // 45-沼气炉/锅炉房: 1F compact flat-roof utility house with chimney (accident pool sits right behind it!)
+                const blrH = 5.8;
+                this.drawMesh(this.meshBox, M4.trs(w[0], 0.17, w[2], sx, blrH, sz), C.wallConcrete, 0.10, 0, 3);
+                this.drawMesh(this.meshBox, M4.trs(w[0], 0.17 + blrH * 0.45, w[2] + sz/2 + 0.08, 3.2, 2.8, 0.14), C.windowDark, 0.35);
+                this.drawParapetRoof(w[0], blrH + 0.17, w[2], sx + 0.3, sz + 0.3, C.wallConcrete, C.roofDeck, 0.55, 0.42);
+                // Rooftop exhaust stack + vent duct
+                this.drawMesh(this.meshCyl, M4.trs(w[0] + sx*0.28, blrH + 0.55, w[2] - sz*0.08, 0.42, 3.0, 0.42), C.steel, 0.45);
+                this.drawMesh(this.meshBox, M4.trs(w[0] - sx*0.15, blrH + 0.75, w[2], 2.4, 0.8, 1.4), C.steel, 0.40);
+              } else {
+                const [ex, ey, ez] = this.getExplodeOffset('wwtp', 2, false);
+                this.drawMesh(this.meshBox, M4.trs(w[0], 0.17, w[2], sx, 0.20, sz), C.slab, 0.1, 0, 5);
+                this.drawStoryFacade(w[0], 0.17, w[2], sx, sz, wb.h, C.wallConcrete, C.windowDark, 4, 3, kW, this.showClosedWalls, 1);
+                this.drawParapetRoof(w[0]+ex, wb.h + 0.17 + ey, w[2]+ez, sx + 0.2, sz + 0.2, C.wallConcrete, C.roofDeck, 0.65, 0.38, Math.max(0.2, 1 - kW*0.75));
+              }
             } else {
-              this.drawMesh(this.meshBox, M4.trs(w[0], 0.1, w[2], sx, wb.h, sz), [0.08, 0.60, 0.48, Math.max(0.08, 0.26 - kW*0.2)], 0.15, 0.12);
+              const isBlr = wb.id === 'WW-BLR';
+              const blrH = isBlr ? 5.8 : wb.h;
+              this.drawMesh(this.meshBox, M4.trs(w[0], 0.1, w[2], sx, blrH, sz), [0.08, 0.60, 0.48, Math.max(0.08, 0.26 - kW*0.2)], 0.15, 0.12);
             }
           }
         }
