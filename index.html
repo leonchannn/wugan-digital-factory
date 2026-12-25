@@ -6,8 +6,86 @@
   <title>湖南吴赣药业 · 全厂航拍核准数字工厂 V5.0（真实仿真 / 修正科技双风格版）</title>
   <link rel="icon" type="image/png" href="assets/company_logo.png" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body.auth-locked .topbar, body.auth-locked .workspace { visibility: hidden; }
+    #authGate { position: fixed; inset: 0; z-index: 99999; background: radial-gradient(circle at 50% 30%, #15284a 0%, #0a1324 58%, #060b16 100%); display: flex; align-items: center; justify-content: center; padding: 20px; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
+    #authGate.hidden { display: none; }
+    .auth-card { width: 100%; max-width: 390px; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 30px 26px 24px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.55); }
+    .auth-logo { height: 44px; margin: 0 auto 16px; padding: 6px 14px; background: #f8fafc; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+    .auth-logo img { height: 28px; width: auto; display: block; }
+    .auth-card h2 { font-size: 18px; color: #f8fafc; margin: 0 0 8px; font-weight: 800; }
+    .auth-sub { font-size: 12px; color: #94a3b8; margin: 0 0 20px; }
+    #authInput { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid #334155; background: #09101f; color: #f8fafc; font-size: 15px; text-align: center; letter-spacing: 2px; outline: none; box-sizing: border-box; }
+    #authInput:focus { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,0.15); }
+    #authSubmit { width: 100%; margin-top: 12px; padding: 11px 14px; border: none; border-radius: 8px; background: linear-gradient(90deg, #0284c7, #0ea5e9); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: 1px; }
+    #authSubmit:hover { filter: brightness(1.08); }
+    .auth-err { min-height: 18px; margin-top: 12px; font-size: 12px; color: #fca5a5; }
+    .auth-card.shake { animation: authShake .28s ease; }
+    @keyframes authShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  </style>
 </head>
-<body>
+<body class="auth-locked">
+  <!-- 访问密码门禁 -->
+  <div id="authGate" role="dialog" aria-modal="true" aria-label="访问验证">
+    <div class="auth-card">
+      <div class="auth-logo"><img src="assets/company_logo.png" alt="湖南吴赣药业" /></div>
+      <h2>湖南吴赣药业 · 全厂数字工厂</h2>
+      <p class="auth-sub">内部系统访问验证 · 请输入进入密码</p>
+      <form id="authForm" autocomplete="off">
+        <input type="password" id="authInput" placeholder="请输入访问密码" maxlength="32" autocomplete="off" />
+        <button type="submit" id="authSubmit">进入数字工厂</button>
+      </form>
+      <div id="authErr" class="auth-err"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var GATE_KEY = 'wugan_auth_ok';
+      var PASS_HASH = 288432149;
+      function hashPass(s) {
+        var h = 2166136261;
+        for (var i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+      function hasCookie() { return /(?:^|;\s*)wg_auth=ok(?:;|$)/.test(document.cookie); }
+      function hasSession() { try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (e) { return false; } }
+      function unlock() {
+        var gate = document.getElementById('authGate');
+        if (gate) gate.classList.add('hidden');
+        document.body.classList.remove('auth-locked');
+        try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+      }
+      var gate = document.getElementById('authGate');
+      var form = document.getElementById('authForm');
+      var input = document.getElementById('authInput');
+      var err = document.getElementById('authErr');
+      if (hasSession() || hasCookie()) {
+        unlock();
+      } else {
+        setTimeout(function () { if (input) input.focus(); }, 60);
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = (input && input.value ? input.value : '').trim().toUpperCase();
+            if (hashPass(val) === PASS_HASH) {
+              try { sessionStorage.setItem(GATE_KEY, '1'); } catch (e) {}
+              document.cookie = 'wg_auth=ok; path=/; max-age=86400; SameSite=Lax';
+              if (err) err.textContent = '';
+              unlock();
+            } else {
+              if (err) err.textContent = '密码错误，请重新输入';
+              var card = gate ? gate.querySelector('.auth-card') : null;
+              if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+              if (input) { input.value = ''; input.focus(); }
+            }
+          });
+        }
+      }
+    })();
+  </script>
   <header class="topbar">
     <button class="mob-drawer-btn" id="btnDrawerLeft">☰ 控制/台账</button>
     <div class="brand">
