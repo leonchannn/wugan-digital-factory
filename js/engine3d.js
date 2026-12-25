@@ -792,13 +792,22 @@
       }
     }
 
-    // Corrected V1.0 Open Steel-Frame Workshop (Style 2: classic — exact same photo-verified geometry!)
+    // Corrected V1.0 Open Steel-Frame Workshop (Style 2: classic — 100% photo-verified geometry + rooftop scrubbers!)
     drawClassicWorkshop(wsId, ws) {
+      const k = this.getBldgExplode(wsId);
       const isSliced = (this.floorFilter !== 'all');
       const ac = hexToRgba(ws.color, 0.92);
       const slabC = hexToRgba(ws.color, 0.16);
-      const colC = [0.42, 0.56, 0.74, 0.72];
+      const colC = [0.42, 0.56, 0.74, 0.74];
       const wings = this.getWorkshopWings(wsId, ws);
+
+      if (wsId === 'ws5') {
+        const cw = this.toWorld(ws.x0 + 18, 0.12, ws.z0 + 20.5, 1, true);
+        this.drawMesh(this.meshBox, M4.trs(cw[0], 0.12, cw[2], 34, 0.12, 13), [0.16, 0.42, 0.62, 0.28], 0.15, 0.12);
+        for (let i = 0; i < 4; i++) {
+          this.drawMesh(this.meshVessel, M4.trs(cw[0] - 11 + i * 6.8, 0.28, cw[2], 1.4, 4.6, 1.4), [0.22, 0.72, 0.94, 0.85], 0.55, 0.20);
+        }
+      }
 
       for (const wg of wings) {
         const wSx = wg.x2 - wg.x1, wSz = wg.z2 - wg.z1;
@@ -825,11 +834,22 @@
         if (!isSliced) {
           const [rx, ry, rz] = this.getExplodeOffset(wsId, 4, true);
           const ryTop = ws.height + 0.08 + ry;
-          const rc = hexToRgba(ws.color, 0.65);
+          const rc = hexToRgba(ws.color, 0.72);
           this.drawMesh(this.meshBox, M4.trs(baseW[0]+rx, ryTop, baseW[2]+rz + wSz/2, wSx, 0.26, 0.26), rc, 0.3, 0.35);
           this.drawMesh(this.meshBox, M4.trs(baseW[0]+rx, ryTop, baseW[2]+rz - wSz/2, wSx, 0.26, 0.26), rc, 0.3, 0.35);
           this.drawMesh(this.meshBox, M4.trs(baseW[0]+rx - wSx/2, ryTop, baseW[2]+rz, 0.26, 0.26, wSz), rc, 0.3, 0.35);
           this.drawMesh(this.meshBox, M4.trs(baseW[0]+rx + wSx/2, ryTop, baseW[2]+rz, 0.26, 0.26, wSz), rc, 0.3, 0.35);
+          // Matching holographic rooftop FRP scrubbers so silhouette matches 100% with real aerial photos!
+          if (k < 0.6) {
+            const isBigScrub = (wsId === 'ws5' && wg.tag === '501') || wsId === 'ws2' || wsId === 'ws3';
+            const numScrub = isBigScrub ? 6 : 4;
+            for (let si = 0; si < numScrub; si++) {
+              const sxPos = baseW[0] + rx - wSx*0.24 + ((si + 0.5) / numScrub) * wSx * 0.54;
+              const szOff = ((si % 2) === 0 ? -1 : 1) * Math.min(3.2, wSz * 0.22);
+              const sh = (isBigScrub ? 4.4 : 3.4) + (si % 3) * 0.85;
+              this.drawMesh(this.meshVessel, M4.trs(sxPos, ryTop + 0.1, baseW[2] + rz + szOff, isBigScrub ? 1.0 : 0.75, sh, isBigScrub ? 1.0 : 0.75), [0.35, 0.78, 0.94, 0.78], 0.5, 0.22);
+            }
+          }
         }
       }
     }
@@ -1433,7 +1453,7 @@
       }
 
       // ============================================================
-      // 3. TANK FARM INFRASTRUCTURE
+      // 3. TANK FARM INFRASTRUCTURE (BOTH STYLES NOW HAVE FULL 4-BAY BUNDS + DOUBLE-DECK PIPE RACK + Ω BRIDGE!)
       // ============================================================
       if (showA('tank')) {
         if (sim3d) {
@@ -1442,13 +1462,28 @@
           for (const dk of this.data.zones.tankDikes) {
             const sx = dk.x2 - dk.x1, sz = dk.z2 - dk.z1;
             const w = this.toWorld((dk.x1 + dk.x2)/2, 0.06, (dk.z1 + dk.z2)/2, 1, true);
-            this.drawMesh(this.meshBox, M4.trs(w[0], 0.06, w[2], sx, 0.10, sz), hexToRgba(dk.color, 0.22), 0.1, 0.12);
-            const wc = hexToRgba(dk.color, 0.72);
-            this.drawMesh(this.meshBox, M4.trs(w[0], 0.12, w[2]+sz/2, sx, 1.3, 0.32), wc, 0.15, 0.20);
-            this.drawMesh(this.meshBox, M4.trs(w[0], 0.12, w[2]-sz/2, sx, 1.3, 0.32), wc, 0.15, 0.20);
-            this.drawMesh(this.meshBox, M4.trs(w[0]-sx/2, 0.12, w[2], 0.32, 1.3, sz), wc, 0.15, 0.20);
-            this.drawMesh(this.meshBox, M4.trs(w[0]+sx/2, 0.12, w[2], 0.32, 1.3, sz), wc, 0.15, 0.20);
+            this.drawMesh(this.meshBox, M4.trs(w[0], 0.06, w[2], sx, 0.10, sz), hexToRgba(dk.color, 0.22), 0.1, 0.14);
+            const wc = hexToRgba(dk.color, 0.78);
+            this.drawMesh(this.meshBox, M4.trs(w[0], 0.12, w[2]+sz/2, sx, 1.35, 0.34), wc, 0.15, 0.24);
+            this.drawMesh(this.meshBox, M4.trs(w[0], 0.12, w[2]-sz/2, sx, 1.35, 0.34), wc, 0.15, 0.24);
+            this.drawMesh(this.meshBox, M4.trs(w[0]-sx/2, 0.12, w[2], 0.34, 1.35, sz), wc, 0.15, 0.24);
+            this.drawMesh(this.meshBox, M4.trs(w[0]+sx/2, 0.12, w[2], 0.34, 1.35, sz), wc, 0.15, 0.24);
           }
+          // Glowing loading apron + double-deck front pipe rack + Ω pipe expansion bridge in classic mode too!
+          const apW = this.toWorld(41.5, 0.06, 256.0, 1, true);
+          this.drawMesh(this.meshBox, M4.trs(apW[0], 0.06, apW[2], 64, 0.08, 21), [0.10, 0.22, 0.36, 0.55], 0.1, 0.08);
+          const prW = this.toWorld(41.5, 0.12, 267.5, 1, true);
+          const rCol = [0.22, 0.72, 0.94, 0.88];
+          for (let px = 11; px <= 73; px += 5.6) {
+            const sw = this.toWorld(px, 0.12, 267.5, 1, true);
+            this.drawMesh(this.meshBox, M4.trs(sw[0], 0.12, sw[2] - 1.1, 0.26, 5.2, 0.26), rCol, 0.4, 0.25);
+            this.drawMesh(this.meshBox, M4.trs(sw[0], 0.12, sw[2] + 1.1, 0.26, 5.2, 0.26), rCol, 0.4, 0.25);
+          }
+          this.drawMesh(this.meshBox, M4.trs(prW[0], 3.65, prW[2], 64, 0.26, 2.2), [0.16, 0.65, 0.92, 0.78], 0.5, 0.30);
+          this.drawMesh(this.meshBox, M4.trs(prW[0], 5.15, prW[2], 64, 0.26, 2.2), [0.24, 0.82, 0.98, 0.82], 0.5, 0.34);
+          const omW = this.toWorld(47.0, 5.1, 267.5, 1, true);
+          for (const ox of [-2.4, 2.4]) this.drawMesh(this.meshBox, M4.trs(omW[0] + ox, 5.1, omW[2], 0.36, 4.6, 0.36), [0.30, 0.88, 1.0, 0.92], 0.6, 0.45);
+          this.drawMesh(this.meshBox, M4.trs(omW[0], 9.5, omW[2], 5.2, 0.36, 0.36), [0.30, 0.88, 1.0, 0.92], 0.6, 0.45);
         }
       }
 
@@ -1630,20 +1665,24 @@
               this.drawParapetRoof(w[0], wh.h + 0.17, w[2], sx + 0.2, sz + 0.2, C.wallConcrete, C.roofDeck, 0.55, 0.32);
             }
           } else {
-            // Corrected V1.0 Classic translucent warehouse shells (with pitched gable roof prism!)
+            // Corrected V1.0 Classic translucent warehouse shells (matching double-bay WH-21 & single-bay WH-22/23!)
             const shellCol = isMaj ? [0.92, 0.28, 0.36, Math.max(0.06, 0.30 - kWh*0.24)] : [0.62, 0.34, 0.88, Math.max(0.06, 0.25 - kWh*0.19)];
             const [rx, ry, rz] = this.getExplodeOffset(wh.id, 1, true);
             const wH = isPitched ? wh.h - 1.6 : wh.h;
             this.drawMesh(this.meshBox, M4.trs(w[0]+rx, 0.12 + ry*0.25, w[2]+rz, sx, wH, sz), shellCol, 0.2, isMaj ? 0.18 : 0.10);
-            if (isPitched) {
-              this.drawMesh(this.meshGable, M4.trs(w[0]+rx, 0.12 + wH + ry*0.65, w[2]+rz, sx + 0.4, 2.8, sz + 0.4), [shellCol[0], shellCol[1], shellCol[2], shellCol[3] * 1.2], 0.3, 0.16);
+            if (wh.id === 'WH-21') {
+              for (const zOff of [-sz * 0.25, sz * 0.25]) {
+                this.drawMesh(this.meshGable, M4.trs(w[0]+rx, 0.12 + wH + ry*0.65, w[2]+rz + zOff, sx + 0.4, 2.8, sz * 0.50 + 0.2), [shellCol[0], shellCol[1], shellCol[2], shellCol[3] * 1.25], 0.3, 0.18);
+              }
+            } else if (isPitched) {
+              this.drawMesh(this.meshGable, M4.trs(w[0]+rx, 0.12 + wH + ry*0.65, w[2]+rz, sx + 0.4, 2.8, sz + 0.4), [shellCol[0], shellCol[1], shellCol[2], shellCol[3] * 1.25], 0.3, 0.18);
             }
           }
         }
       }
 
       // ============================================================
-      // 8. 41-检测楼 (BOTH STYLES!)
+      // 8. 41-检测楼 (BOTH STYLES SHARE PORTICO + SKYLIGHT + PERGOLA + GATEHOUSE!)
       // ============================================================
       if (showA('lab')) {
         const lab = this.data.zones.labBuilding;
@@ -1660,7 +1699,15 @@
             this.drawMesh(this.meshBox, M4.trs(w[0]+ex, fy+0.04, w[2]+ez + sz/2, sx, 0.20, 0.22), [0.18, 0.88, 0.80, 0.85], 0.2, 0.42);
             this.drawMesh(this.meshBox, M4.trs(w[0]+ex, fy+0.04, w[2]+ez - sz/2, sx, 0.20, 0.22), [0.18, 0.88, 0.80, 0.85], 0.2, 0.42);
           }
-          if (kL < 0.25) this.drawMesh(this.meshBox, M4.trs(w[0], 0.1, w[2], sx, lab.h, sz), [0.14, 0.68, 0.66, 0.22], 0.5, 0.10);
+          const [rx, ry, rz] = this.getExplodeOffset('LAB-41', 5, true);
+          if (kL < 0.25) {
+            this.drawMesh(this.meshBox, M4.trs(w[0], 0.1, w[2], sx, lab.h, sz), [0.14, 0.68, 0.66, 0.20], 0.5, 0.10);
+            // Holographic Portico + 5-Bay Skylight + South Gatehouse matching photo silhouette!
+            this.drawMesh(this.meshBox, M4.trs(w[0] - 4.0, 0.15, w[2] + sz/2 + 3.2, 17.5, 5.8, 5.8), [0.22, 0.88, 0.82, 0.34], 0.3, 0.28);
+            this.drawMesh(this.meshBox, M4.trs(w[0] - 5.2 + rx, 21.2 + ry, w[2] + rz, sx * 0.56, 2.4, sz * 0.58), [0.18, 0.74, 0.92, 0.45], 0.5, 0.32);
+            const gw = this.toWorld(162, 0.12, 12.0, 1, true);
+            this.drawMesh(this.meshBox, M4.trs(gw[0], 0.12, gw[2], 14.0, 3.8, 4.2), [0.18, 0.72, 0.86, 0.42], 0.3, 0.25);
+          }
         }
       }
 
@@ -1742,11 +1789,11 @@
           this.drawMesh(this.meshRing, M4.trs(wx, wy + 0.06, wz, rad, 1, rad), rc, 0, 0.85);
         }
 
-        if (eq.kind === 'loading_arm' && sim3d) {
-          this.drawMesh(this.meshBox, M4.trs(wx, wy, wz, 0.65, 0.25, 1.4), [0.60, 0.64, 0.68, 1], 0.4);
-          this.drawMesh(this.meshCyl, M4.trs(wx, wy + 0.2, wz, 0.14, 2.5, 0.14), [0.84, 0.87, 0.90, 1], 0.78);
-          this.drawMesh(this.meshBox, M4.trs(wx, wy + 2.5, wz + 0.8, 0.16, 0.16, 1.8), [0.84, 0.87, 0.90, 1], 0.78);
-          this.drawMesh(this.meshCyl, M4.trs(wx, wy + 1.1, wz + 1.65, 0.10, 1.45, 0.10), [0.92, 0.76, 0.16, 1], 0.60);
+        if (eq.kind === 'loading_arm') {
+          this.drawMesh(this.meshBox, M4.trs(wx, wy, wz, 0.65, 0.25, 1.4), sim3d ? [0.60, 0.64, 0.68, 1] : [0.22, 0.68, 0.90, 0.9], 0.4, sim3d ? 0 : 0.2);
+          this.drawMesh(this.meshCyl, M4.trs(wx, wy + 0.2, wz, 0.14, 2.5, 0.14), sim3d ? [0.84, 0.87, 0.90, 1] : [0.35, 0.85, 1.0, 0.95], 0.78, sim3d ? 0 : 0.25);
+          this.drawMesh(this.meshBox, M4.trs(wx, wy + 2.5, wz + 0.8, 0.16, 0.16, 1.8), sim3d ? [0.84, 0.87, 0.90, 1] : [0.35, 0.85, 1.0, 0.95], 0.78, sim3d ? 0 : 0.25);
+          this.drawMesh(this.meshCyl, M4.trs(wx, wy + 1.1, wz + 1.65, 0.10, 1.45, 0.10), [0.92, 0.76, 0.16, 1], 0.60, sim3d ? 0 : 0.35);
         } else if (eq.shape === 'exchanger' || eq.kind === 'htank') {
           const r = eq.sx;
           if (eq.kind === 'htank') this.drawShadow(wx, wz, eq.sz, r * 2.2, r * 2.5);
@@ -1854,8 +1901,8 @@
       ctx.scale(this.dpr, this.dpr);
       ctx.clearRect(0, 0, this.w, this.h);
 
-      // 1. Top-Right Compass Rose
-      const cpx = this.w - 34, cpy = 38;
+      // 1. Top-Right Compass Rose (positioned cleanly below the floating V6.0 top header!)
+      const cpx = this.w - 34, cpy = 104;
       ctx.save();
       ctx.translate(cpx, cpy);
       ctx.fillStyle = 'rgba(15,23,42,0.74)'; ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.lineWidth = 1.2;

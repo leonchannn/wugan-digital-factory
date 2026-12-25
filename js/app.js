@@ -51,10 +51,28 @@
   function closeDrawers() {
     sidebarPanel.classList.remove('drawer-open');
     inspectorPanel.classList.remove('drawer-open');
+    btnDrawerLeft.classList.remove('active');
+    btnDrawerRight.classList.remove('active');
     drawerBackdrop.classList.remove('open');
   }
-  btnDrawerLeft.onclick = () => { const o = !sidebarPanel.classList.contains('drawer-open'); closeDrawers(); if (o) { sidebarPanel.classList.add('drawer-open'); drawerBackdrop.classList.add('open'); } };
-  btnDrawerRight.onclick = () => { const o = !inspectorPanel.classList.contains('drawer-open'); closeDrawers(); if (o) { inspectorPanel.classList.add('drawer-open'); drawerBackdrop.classList.add('open'); } };
+  btnDrawerLeft.onclick = () => {
+    const o = !sidebarPanel.classList.contains('drawer-open');
+    sidebarPanel.classList.toggle('drawer-open', o);
+    btnDrawerLeft.classList.toggle('active', o);
+    if (window.innerWidth <= 1180) {
+      inspectorPanel.classList.remove('drawer-open'); btnDrawerRight.classList.remove('active');
+      drawerBackdrop.classList.toggle('open', o);
+    }
+  };
+  btnDrawerRight.onclick = () => {
+    const o = !inspectorPanel.classList.contains('drawer-open');
+    inspectorPanel.classList.toggle('drawer-open', o);
+    btnDrawerRight.classList.toggle('active', o);
+    if (window.innerWidth <= 1180) {
+      sidebarPanel.classList.remove('drawer-open'); btnDrawerLeft.classList.remove('active');
+      drawerBackdrop.classList.toggle('open', o);
+    }
+  };
   drawerBackdrop.onclick = closeDrawers;
   document.querySelectorAll('[data-close-drawer]').forEach(b => { b.onclick = closeDrawers; });
 
@@ -156,12 +174,12 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;">
         <div>
           <span class="area-chip ${eq.area}" style="font-size:10px;padding:1px 5px;">${eq.areaName}</span>
-          <span style="font-size:13.5px;font-weight:800;font-family:Consolas,monospace;color:#22d3ee">${eq.id}</span>
-          <span style="font-size:11.5px;font-weight:700;margin-left:4px;color:#f8fafc">${eq.name}</span>
+          <span style="font-size:13.5px;font-weight:800;font-family:Consolas,monospace;color:var(--accent)">${eq.id}</span>
+          <span style="font-size:11.5px;font-weight:700;margin-left:4px;color:var(--text)">${eq.name}</span>
         </div>
-        <span style="font-size:9.5px;padding:2px 6px;border-radius:4px;font-weight:700;background:${statusColor}22;color:${statusColor};border:1px solid ${statusColor}">${statusMap[st.status]}</span>
+        <span style="font-size:9.5px;padding:2px 6px;border-radius:5px;font-weight:700;background:${statusColor}22;color:${statusColor};border:1px solid ${statusColor}">${statusMap[st.status]}</span>
       </div>
-      <div style="font-size:10px;color:#94a3b8;margin-top:3px;">${eq.unitName} · ${eq.location}（${eq.posSource}）</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:3px;">${eq.unitName} · ${eq.location}（${eq.posSource}）</div>
       <div class="btn-row" style="margin-top:6px;">
         <button class="btn btn-sm" id="btnFocusEq">🎯 3D聚焦定位</button>
         ${explodeBtnHtml}
@@ -173,8 +191,8 @@
         <div class="spec-cell"><div class="sl">规格型号</div><div class="sv">${eq.spec}</div></div>
         <div class="spec-cell"><div class="sl">材质 / 厂家</div><div class="sv">${eq.material} / ${eq.vendor}</div></div>
         <div class="spec-cell"><div class="sl">工作温度 / 压力</div><div class="sv">${eq.workT} ℃ ｜ ${eq.workP}</div></div>
-        <div class="spec-cell"><div class="sl">模拟实时状态</div><div class="sv" style="color:#38bdf8">${st.liveT.toFixed(1)} ℃${st.level !== null ? ` ｜ 液位 ${st.level.toFixed(0)}%` : ''}</div></div>
-        <div class="spec-cell full"><div class="sl">台账与安全备注</div><div class="sv" style="font-weight:400;color:#cbd5e1">${eq.remark}</div></div>
+        <div class="spec-cell"><div class="sl">模拟实时状态</div><div class="sv" style="color:var(--accent)">${st.liveT.toFixed(1)} ℃${st.level !== null ? ` ｜ 液位 ${st.level.toFixed(0)}%` : ''}</div></div>
+        <div class="spec-cell full"><div class="sl">台账与安全备注</div><div class="sv" style="font-weight:400;color:var(--muted)">${eq.remark}</div></div>
       </div>`;
 
     document.getElementById('btnFocusEq').onclick = () => { if (currentView !== '3d' && currentView !== 'split') switchView('3d'); engine3d.focusEquipment(eq.id); };
@@ -245,11 +263,13 @@
     renderEquipmentDetail();
   };
 
+  function applyRenderMode(mode) {
+    engine3d.renderMode = mode;
+    document.body.classList.toggle('theme-light', mode === 'sim3d');
+    document.querySelectorAll('[data-rmode]').forEach(x => x.classList.toggle('active', x.dataset.rmode === mode));
+  }
   document.querySelectorAll('[data-rmode]').forEach(b => {
-    b.onclick = () => {
-      engine3d.renderMode = b.dataset.rmode;
-      document.querySelectorAll('[data-rmode]').forEach(x => x.classList.toggle('active', x === b));
-    };
+    b.onclick = () => applyRenderMode(b.dataset.rmode);
   });
   document.querySelectorAll('[data-preset]').forEach(b => { b.onclick = () => engine3d.setPreset(b.dataset.preset); });
   document.querySelectorAll('[data-floor3d]').forEach(b => {
@@ -392,8 +412,8 @@
       const trip = sim.triggeredInterlocks.has(il.id);
       return `<div class="il-row ${trip ? 'tripped' : ''}">
         <span class="il-id">${il.id} [${il.sil}] ${trip ? '触发' : '正常'}</span>
-        <span style="color:#cbd5e1">${il.cond}</span>
-        <div style="color:#94a3b8;margin-top:1px">→ ${il.action}</div>
+        <span style="color:var(--text)">${il.cond}</span>
+        <div style="color:var(--muted);margin-top:1px">→ ${il.action}</div>
       </div>`;
     }).join('');
 
@@ -425,10 +445,7 @@
   try {
     const qs = new URLSearchParams(window.location.search);
     const qMode = qs.get('mode');
-    if (qMode === 'sim3d' || qMode === 'classic') {
-      engine3d.renderMode = qMode;
-      document.querySelectorAll('[data-rmode]').forEach(x => x.classList.toggle('active', x.dataset.rmode === qMode));
-    }
+    if (qMode === 'sim3d' || qMode === 'classic') applyRenderMode(qMode);
     const qView = qs.get('view');
     if (qView && ['3d','split','pid','floorplan','aerial'].includes(qView)) switchView(qView);
     const qPreset = qs.get('preset');

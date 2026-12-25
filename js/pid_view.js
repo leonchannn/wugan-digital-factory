@@ -108,8 +108,10 @@
     }
 
     screenToLogical(sx, sy) {
-      const scale = Math.min(this.cw / this.W, this.ch / this.H) * 0.97;
-      const ox = (this.cw - this.W * scale) / 2, oy = (this.ch - this.H * scale) / 2;
+      const topSafe = 74, botSafe = 44;
+      const availH = Math.max(120, this.ch - topSafe - botSafe);
+      const scale = Math.min(this.cw / this.W, availH / this.H) * 0.96;
+      const ox = (this.cw - this.W * scale) / 2, oy = topSafe + (availH - this.H * scale) / 2;
       return { x: (sx - ox) / scale, y: (sy - oy) / scale };
     }
 
@@ -141,8 +143,10 @@
       ctx.scale(this.dpr, this.dpr);
       ctx.fillStyle = '#09101d'; ctx.fillRect(0, 0, this.cw, this.ch);
 
-      const scale = Math.min(this.cw / this.W, this.ch / this.H) * 0.97;
-      const ox = (this.cw - this.W * scale) / 2, oy = (this.ch - this.H * scale) / 2;
+      const topSafe = 74, botSafe = 44;
+      const availH = Math.max(120, this.ch - topSafe - botSafe);
+      const scale = Math.min(this.cw / this.W, availH / this.H) * 0.96;
+      const ox = (this.cw - this.W * scale) / 2, oy = topSafe + (availH - this.H * scale) / 2;
       ctx.translate(ox, oy); ctx.scale(scale, scale);
 
       // Zone containers
