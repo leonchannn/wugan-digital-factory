@@ -1,0 +1,16 @@
+<web-view wx:if="{{ready}}" src="{{fullUrl}}" binderror="onWebError" />
+
+<view wx:else class="setup-wrap">
+  <view class="card">
+    <view class="card-hdr">
+      <text class="card-title">尚未绑定 GitHub Pages 在线地址</text>
+      <text class="badge badge-amber">首次配置</text>
+    </view>
+    <view class="setup-desc">
+      微信小程序的 3D WebGL2 视图通过 &lt;web-view&gt; 加载已部署的 GitHub Pages 在线页面。请先将「07_吴赣数字工厂模型」推送到 GitHub 并开启 Pages，再将生成的 HTTPS 地址粘贴到下方：
+    </view>
+    <input class="setup-input" value="{{inputUrl}}" bindinput="onInput" placeholder="https://你的用户名.github.io/wugan-digital-factory/" placeholder-style="color:#64748b" />
+    <button class="setup-btn" bindtap="saveAndLaunch">保存并立即进入 3D 数字工厂</button>
+    <button class="setup-btn-sec" bindtap="goBack">返回首页驾驶舱</button>
+  </view>
+</view>

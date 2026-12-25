@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ledger/ledger",
+    "pages/factory/factory"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0b1325",
+    "navigationBarTitleText": "吴赣药业数字工厂",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#080e1a",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#22d3ee",
+    "backgroundColor": "#0b1325",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "数字工厂"
+      },
+      {
+        "pagePath": "pages/ledger/ledger",
+        "text": "罐区/联锁台账"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

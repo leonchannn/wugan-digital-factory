@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-btn {{tab==='tanks'?'active':''}}" bindtap="setTab" data-tab="tanks">26-罐区19罐</view>
+    <view class="tab-btn {{tab==='interlocks'?'active':''}}" bindtap="setTab" data-tab="interlocks">SIL1/重大联锁</view>
+    <view class="tab-btn {{tab==='areas'?'active':''}}" bindtap="setTab" data-tab="areas">全厂10区</view>
+  </view>
+
+  <input class="search-bar" value="{{keyword}}" bindinput="onSearch" placeholder="搜位号/介质/联锁（如 V260101A、液氨、氯磺酸、225℃）" placeholder-style="color:#64748b" />
+
+  <!-- 19 Real Tanks Tab -->
+  <view wx:if="{{tab==='tanks'}}">
+    <view class="card tank-banner">
+      <view class="tb-title">26-罐区实景排布（西→东 4格 × 2排 · 三级重大危险源 R=29.60）</view>
+      <view class="tb-sub">西1格：3×50m³液氨卧罐 ｜ 西2格：2白+4橄榄绿500m³大罐 ｜ 中3格：3灰200m³+1白100m³ ｜ 东4格：5白+1深褐100m³</view>
+      <button class="btn-jump" size="mini" bindtap="openTank3d">🛢 在 3D 中直达罐区近景</button>
+    </view>
+    <view class="item-card" wx:for="{{filteredTanks}}" wx:key="id">
+      <view class="item-top">
+        <view class="item-left">
+          <view class="swatch" style="background:{{item.color}}"></view>
+          <text class="tag">{{item.id}}</text>
+          <text class="nm">{{item.name}}</text>
+        </view>
+        <text class="badge badge-amber">{{item.pos}}</text>
+      </view>
+      <view class="item-meta">{{item.bay}} ｜ {{item.spec}}</view>
+      <view class="item-haz">安全属性：{{item.hazard}}</view>
+    </view>
+  </view>
+
+  <!-- Interlocks Tab -->
+  <view wx:if="{{tab==='interlocks'}}">
+    <view class="item-card il-card" wx:for="{{filteredInterlocks}}" wx:key="id">
+      <view class="item-top">
+        <view class="item-left">
+          <text class="tag">{{item.id}}</text>
+          <text class="nm">{{item.area}}</text>
+        </view>
+        <text class="badge badge-red">{{item.sil}}</text>
+      </view>
+      <view class="item-meta">触发条件：{{item.cond}}</view>
+      <view class="item-act">联锁动作：{{item.action}}</view>
+    </view>
+  </view>
+
+  <!-- Areas Tab -->
+  <view wx:if="{{tab==='areas'}}">
+    <view class="item-card" wx:for="{{filteredAreas}}" wx:key="id" bindtap="openArea3d" data-id="{{item.id}}" data-explode="{{item.explode}}" data-preset="{{item.preset}}">
+      <view class="item-top">
+        <view class="item-left">
+          <view class="swatch" style="background:{{item.color}}"></view>
+          <text class="nm">{{item.name}}</text>
+        </view>
+        <text class="badge">{{item.count}} 项 ›</text>
+      </view>
+      <view class="item-meta">{{item.dim}} ｜ {{item.risk}}</view>
+    </view>
+  </view>
+</view>

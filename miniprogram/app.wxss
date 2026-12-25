@@ -1,0 +1,53 @@
+page {
+  background-color: #080e1a;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 24rpx 24rpx 48rpx;
+}
+
+.card {
+  background: #111b2e;
+  border: 1rpx solid #26354d;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.card-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid #1e2d45;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.badge {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: rgba(34, 211, 238, 0.16);
+  color: #22d3ee;
+  font-weight: 600;
+}
+
+.badge-red {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.badge-amber {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}

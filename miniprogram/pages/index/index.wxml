@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- Brand Hero Header -->
+  <view class="hero">
+    <view class="hero-top">
+      <image class="hero-logo" src="/images/company_logo.png" mode="heightFix" />
+      <view class="hero-meta">
+        <view class="hero-title">湖南吴赣药业 · 数字工厂</view>
+        <view class="hero-sub">长沙望城铜官基地 · {{version}}</view>
+      </view>
+    </view>
+    <view class="kpi-grid">
+      <view class="kpi-box" wx:for="{{kpis}}" wx:key="label">
+        <view class="kpi-val" style="color:{{item.color}}">{{item.value}}<text class="kpi-unit">{{item.unit}}</text></view>
+        <view class="kpi-lbl">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Primary 3D Launch Grid -->
+  <view class="card">
+    <view class="card-hdr">
+      <text class="card-title">3D 数字孪生与航拍实景直达</text>
+      <text class="badge">双风格 + 建筑炸开</text>
+    </view>
+    <view class="entry-grid">
+      <view class="entry-item" wx:for="{{quickEntries}}" wx:key="title" bindtap="openFactory" data-query="{{item.query}}" style="border-left: 6rpx solid {{item.accent}}">
+        <view class="entry-ico">{{item.icon}}</view>
+        <view class="entry-txt">
+          <view class="entry-t">{{item.title}}</view>
+          <view class="entry-s">{{item.sub}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- GitHub Pages Web URL Config Card -->
+  <view class="card">
+    <view class="card-hdr">
+      <text class="card-title">在线 3D 服务地址（GitHub Pages）</text>
+      <text class="badge {{isConfigured ? '' : 'badge-amber'}}">{{isConfigured ? '已配置' : '待配置'}}</text>
+    </view>
+    <view class="url-box">{{webBaseUrl}}</view>
+    <view class="url-row">
+      <input class="url-input" value="{{inputUrl}}" bindinput="onUrlInput" placeholder="粘贴 https://你的用户名.github.io/仓库名/" placeholder-style="color:#64748b" />
+      <button class="btn-save" size="mini" bindtap="saveUrl">保存</button>
+    </view>
+    <view class="url-tip">提示：在微信开发者工具或体验版中关闭域名校验即可直接加载 GitHub Pages 3D 场景；正式上线前需在微信公众平台配置业务域名。</view>
+  </view>
+
+  <!-- 10 Plant Areas Quick Focus -->
+  <view class="card">
+    <view class="card-hdr">
+      <text class="card-title">全厂十大功能区（点击直达 3D 定位/炸开）</text>
+      <text class="badge">10 区</text>
+    </view>
+    <view class="area-list">
+      <view class="area-row" wx:for="{{areas}}" wx:key="id" bindtap="openArea" data-id="{{item.id}}" data-explode="{{item.explode}}" data-preset="{{item.preset}}">
+        <view class="area-dot" style="background:{{item.color}}"></view>
+        <view class="area-info">
+          <view class="area-name">{{item.name}}</view>
+          <view class="area-meta">{{item.dim}} · {{item.risk}}</view>
+        </view>
+        <view class="area-cnt">{{item.count}}项 ›</view>
+      </view>
+    </view>
+  </view>
+</view>
